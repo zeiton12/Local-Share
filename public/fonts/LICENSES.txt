@@ -1,0 +1,13 @@
+Fonts bundled with LocalShare (served locally, no runtime network requests).
+
+- Newsreader (latin, variable weight 400-600): https://fonts.google.com/specimen/Newsreader
+  Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader)
+  License: SIL Open Font License 1.1 - https://openfontlicense.org
+- IBM Plex Sans (latin, variable weight 400-600): https://fonts.google.com/specimen/IBM+Plex+Sans
+  Copyright 2017 IBM Corp.
+  License: SIL Open Font License 1.1 - https://openfontlicense.org
+- IBM Plex Mono (latin, weight 400 and 500): https://fonts.google.com/specimen/IBM+Plex+Mono
+  Copyright 2017 IBM Corp.
+  License: SIL Open Font License 1.1 - https://openfontlicense.org
+
+Files were fetched from fonts.gstatic.com on 2026-12-22 as latin subsets of the Google Fonts CSS API response.

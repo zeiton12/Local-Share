@@ -1,0 +1,19 @@
+{
+  "name": "wifi-direct-transfer",
+  "version": "2.0.0",
+  "private": true,
+  "description": "LAN file transfer and host explorer with zero server-side transfer storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check lib/local-tls.js && node --check public/common.js && node --check public/transfer-ui.js && node --check public/desktop.js && node --check public/mobile.js && node --check scripts/prepare-native.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  }
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121310" media="(prefers-color-scheme: dark)">
+  <title>LocalShare — Desktop</title>
+  <link rel="stylesheet" href="/tokens.css?v=4">
+  <link rel="stylesheet" href="/transfer-ui.css?v=6">
+  <link rel="stylesheet" href="/desktop.css?v=5">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 24" aria-hidden="true">
+          <circle cx="6" cy="12" r="3.5"/>
+          <path d="M9.5 12h21"/>
+          <circle class="brand-mark__to" cx="34" cy="12" r="3.5"/>
+        </svg>
+        <div class="brand-text">
+          <strong class="brand-name">LocalShare</strong>
+          <span class="brand-status" id="hostLabel">Local network</span>
+        </div>
+      </div>
+      <div class="topbar__status">
+        <span id="connectionText" class="status-text">Connecting…</span>
+        <span id="hostKey" class="status-text" hidden></span>
+        <span id="connectionDot" class="visually-hidden" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="page-intro">
+        <h1>Send a file across your Wi-Fi</h1>
+        <p>Choose a device on this network and send. Files stream straight through and are never stored on this PC.</p>
+      </div>
+
+      <section class="setup-bar" aria-label="This PC settings">
+        <div class="setup-field setup-field--name">
+          <label class="field-label" for="deviceName">Name of this PC</label>
+          <div class="name-row">
+            <input id="deviceName" class="input" maxlength="80" autocomplete="off">
+            <button id="saveName" class="btn btn--secondary" type="button">Save name</button>
+          </div>
+        </div>
+        <div class="setup-field setup-field--auto">
+          <label class="switch" for="autoAccept">
+            <input id="autoAccept" type="checkbox">
+            <span class="switch__track" aria-hidden="true"></span>
+            <span class="switch__label">Auto-accept incoming files</span>
+          </label>
+          <p class="field-hint">Incoming files start downloading as soon as a device offers them.</p>
+        </div>
+      </section>
+
+      <div class="columns">
+        <section class="panel" aria-labelledby="sendHeading">
+          <div class="block-head">
+            <h2 id="sendHeading">Send</h2>
+            <span class="count"><b id="onlineCount">0</b> online</span>
+          </div>
+          <div id="deviceGrid" class="device-grid"></div>
+          <div id="dropZone" class="dropzone">
+            <svg class="icon dropzone__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 16V5M7 10l5-5 5 5M5 19h14"/>
+            </svg>
+            <div class="dropzone__text">
+              <strong>Drop files here</strong>
+              <span>or choose one or more from this PC</span>
+            </div>
+            <button id="pickFile" class="btn btn--secondary" type="button">Choose files</button>
+            <input id="fileInput" type="file" hidden multiple>
+          </div>
+          <div id="selectedFile" class="selected-file" hidden></div>
+          <button id="sendButton" class="btn btn--primary btn--wide" type="button" disabled>Send file</button>
+        </section>
+
+        <section class="panel" aria-labelledby="transfersHeading">
+          <div class="block-head">
+            <h2 id="transfersHeading">Transfers</h2>
+            <button id="clearFinished" class="btn btn--quiet" type="button">Clear finished</button>
+          </div>
+          <div id="activityList" class="transfer-list"></div>
+        </section>
+      </div>
+
+      <section class="incoming-panel" aria-labelledby="incomingHeading">
+        <div class="block-head">
+          <h2 id="incomingHeading">Incoming offers</h2>
+          <span class="count" id="incomingHint">Manual accept</span>
+        </div>
+        <div id="incomingList" class="incoming-list">
+          <div class="empty">No incoming files.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/vendor/socket.io.min.js"></script>
+  <script src="/common.js?v=6"></script>
+  <script src="/transfer-ui.js?v=7"></script>
+  <script src="/desktop.js?v=6"></script>
+</body>
+</html>

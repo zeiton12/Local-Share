@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalShare — transfer animation mockups</title>
+<style>
+  @font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('fonts/newsreader-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('fonts/plex-sans-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/plex-mono-400.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/plex-mono-500.woff2') format('woff2'); }
+
+  :root {
+    --paper: #f3eee4;
+    --surface: #fbf8f1;
+    --surface-2: #efe9dc;
+    --ink: #1c1b17;
+    --ink-2: #575247;
+    --rule: #d6cfc1;
+    --rule-strong: #b3aa98;
+    --accent: #b83a1e;
+    --accent-hover: #9d2f16;
+    --accent-ink: #fff8f0;
+    --ok: #1f6b4c;
+    --ok-soft: #dcebe2;
+    --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-body: 'IBM Plex Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+    --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
+    --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-full: 999px;
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .masthead { display: flex; align-items: center; gap: 12px; padding: 18px clamp(16px, 3vw, 40px); border-bottom: 1px solid var(--rule); }
+  .brand-mark { width: 40px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; flex: none; }
+  .brand-mark circle:last-child { fill: var(--accent); stroke: var(--accent); }
+  .brand-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; line-height: 1; }
+  .masthead .tag { margin-left: auto; color: var(--ink-2); font-size: 12px; }
+
+  main { max-width: 1340px; margin: 0 auto; padding: var(--sp-8) clamp(16px, 3vw, 40px) var(--sp-12); }
+  .intro { max-width: 720px; margin-bottom: var(--sp-8); }
+  .intro h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.05; letter-spacing: -.02em; margin: 0; }
+  .intro p { margin: var(--sp-3) 0 0; color: var(--ink-2); font-size: 16px; max-width: 62ch; }
+  .intro strong { color: var(--ink); font-weight: 500; }
+
+  .concepts { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: var(--sp-6); align-items: start; }
+  .concept { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+  .concept__top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .concept__letter { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); border: 1px solid var(--rule-strong); border-radius: var(--r-sm); padding: 1px 6px; }
+  .concept__top h2 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; letter-spacing: -.01em; }
+  .concept__tag { font-size: 11px; font-weight: 500; border: 1px solid var(--rule-strong); border-radius: var(--r-full); padding: 1px 8px; color: var(--ink-2); }
+  .concept__tag--live { border-color: var(--accent); color: var(--accent); }
+  .concept__note { margin: 0; color: var(--ink-2); font-size: 13px; min-height: 40px; }
+  .stage { display: grid; place-items: center; padding: var(--sp-5) var(--sp-4); background: var(--surface-2); border: 1px solid var(--rule); border-radius: var(--r-lg); min-height: 330px; overflow: hidden; }
+  .controls { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 14px; border: 1px solid transparent; border-radius: var(--r-md); background: transparent; font-size: 13px; font-weight: 500; transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 140ms var(--ease-out); }
+  .btn:hover { background: var(--surface); }
+  .btn:active { transform: translateY(1px); }
+  .btn--primary { background: var(--accent); color: var(--accent-ink); }
+  .btn--primary:hover { background: var(--accent-hover); }
+  .btn--secondary { border-color: var(--rule-strong); background: var(--surface); }
+  .btn--secondary:hover { background: var(--paper); }
+
+  /* ============================================================
+     A — THE WIRE
+     ============================================================ */
+  .wire-card { width: min(100%, 380px); display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; transition: border-color 220ms var(--ease-out); }
+  .wire-card[data-status="complete"] { border-color: var(--ok); }
+  .wire-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .wire-card__title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .wire-card__file { font-size: 16px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+  .wire-card__sub { font-size: 12px; color: var(--ink-2); }
+  .wire-card__status { flex: none; font-size: 12px; font-weight: 500; color: var(--ink-2); }
+  .wire-card[data-status="complete"] .wire-card__status { color: var(--ok); }
+  .wire-card__route { font-size: 12px; color: var(--ink-2); }
+  .wire-card__wire { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+  .wire-node { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--surface); color: var(--ink-2); position: relative; transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), color 220ms var(--ease-out); }
+  .wire-node svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .wire-node--to { color: var(--ink); }
+  .wire-card.is-landed .wire-node--to { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+  .wire-card.is-landed .wire-node--to::after { content: ""; position: absolute; inset: -1px; border: 1.5px solid var(--ok); border-radius: 6px; animation: ring 420ms var(--ease-out) both; pointer-events: none; }
+  @keyframes ring { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(1.8); } }
+  .wire-track { position: relative; flex: 1; height: 22px; min-width: 48px; container-type: inline-size; }
+  .wire-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; background: var(--rule); }
+  .wire-fill { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; background: var(--accent); transform-origin: left center; transform: scaleX(var(--p, 0)); }
+  .wire-card[data-status="complete"] .wire-fill { background: var(--ok); }
+  .wire-packet { position: absolute; top: 50%; left: 0; width: 16px; height: 16px; margin-top: -8px; border: 2px solid var(--accent); border-radius: 50%; background: var(--surface); transform: translateX(calc(var(--p, 0) * (100cqi - 16px))); will-change: transform; }
+  .wire-packet::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent); }
+  .wire-card.is-fast .wire-packet::before { content: ""; position: absolute; right: 100%; top: 50%; width: 22px; height: 2px; margin-top: -1px; margin-right: 3px; border-radius: 2px; background: var(--accent); opacity: .55; }
+  .wire-card.is-landed .wire-packet { opacity: 0; }
+  .wire-card__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-size: 12px; color: var(--ink-2); }
+  .wire-pct { margin-right: auto; font-size: 20px; font-weight: 500; line-height: 1.1; color: var(--ink); }
+  .wire-card[data-status="complete"] .wire-pct { color: var(--ok); }
+  .wire-card__foot { display: flex; align-items: center; justify-content: flex-end; min-height: 26px; }
+  .wire-cancel { border: 0; background: transparent; color: var(--ink-2); font-size: 12px; font-weight: 500; padding: 4px 8px; border-radius: 6px; }
+  .wire-cancel:hover { color: var(--ink); background: var(--surface-2); }
+  .wire-card[data-status="complete"] .wire-cancel, .wire-card[data-status="ready"] .wire-cancel { display: none; }
+  .wire-check { display: none; width: 26px; height: 26px; color: var(--ok); }
+  .wire-check svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .wire-check path { stroke-dasharray: 28; stroke-dashoffset: 28; }
+  .wire-card[data-status="complete"] .wire-check { display: block; }
+  .wire-card[data-status="complete"] .wire-check path { animation: draw-check 380ms var(--ease-out) 120ms forwards; }
+  @keyframes draw-check { to { stroke-dashoffset: 0; } }
+
+  /* ============================================================
+     B — THE PARCEL
+     ============================================================ */
+  .parcel-card { width: min(100%, 380px); background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; transition: border-color 240ms var(--ease-out); }
+  .parcel-card[data-status="complete"] { border-color: var(--accent); }
+  .parcel-head { display: flex; align-items: center; gap: 12px; }
+  .parcel-thumb { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 7px; background: var(--paper); color: var(--ink-2); }
+  .parcel-thumb svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+  .parcel-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  .parcel-info strong { font-size: 16px; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+  .parcel-info span { font-size: 12px; color: var(--ink-2); }
+  .parcel-status { flex: none; font-size: 12px; font-weight: 500; color: var(--ink-2); }
+  .parcel-card[data-status="complete"] .parcel-status { color: var(--accent); }
+
+  .parcel-field { position: relative; height: 132px; margin: 2px 0; overflow: visible; }
+  .parcel-route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .parcel-path-bg { fill: none; stroke: var(--rule); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+  .parcel-path-fill { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: var(--len, 400); stroke-dashoffset: var(--off, 400); }
+  .parcel-here { position: absolute; bottom: 2px; font-size: 11px; color: var(--ink-2); display: flex; align-items: center; gap: 6px; }
+  .parcel-here svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .parcel-here--from { left: 2px; }
+  .parcel-here--to { right: 2px; }
+  .parcel-box { position: absolute; left: 11%; top: 68%; width: 36px; height: 36px; margin: -18px 0 0 -18px; display: grid; place-items: center; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--paper); color: var(--ink); box-shadow: 0 3px 0 rgba(28,27,23,.12); transition: border-color 220ms, opacity 220ms; }
+  .parcel-box svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .parcel-card.is-delivered .parcel-box { opacity: 0; }
+  .parcel-seal { position: absolute; right: 0; bottom: 30px; width: 64px; height: 78px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; color: var(--accent); opacity: 0; pointer-events: none; transform-origin: 50% 60%; }
+  .parcel-seal svg { width: 58px; height: 58px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .parcel-seal span { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; font-weight: 500; margin-top: -2px; }
+  .parcel-card.is-delivered .parcel-seal { opacity: 1; animation: seal-drop 420ms var(--ease-out) both; }
+  @keyframes seal-drop { 0% { opacity: 0; transform: scale(1.45) rotate(-18deg); } 55% { opacity: 1; } 100% { opacity: 1; transform: scale(1) rotate(-9deg); } }
+  .parcel-seal::before { content: ""; position: absolute; inset: 2px -4px; border: 1.5px solid currentColor; border-radius: 50%; opacity: .28; }
+  .parcel-puff { position: absolute; right: 15%; bottom: 52px; width: 0; height: 0; pointer-events: none; }
+  .parcel-puff span { position: absolute; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: var(--accent); opacity: 0; }
+  .parcel-puff span:nth-child(1) { --dx: -24px; --dy: -24px; }
+  .parcel-puff span:nth-child(2) { --dx: -4px; --dy: -34px; width: 4px; height: 4px; }
+  .parcel-puff span:nth-child(3) { --dx: 17px; --dy: -26px; }
+  .parcel-puff span:nth-child(4) { --dx: 26px; --dy: -7px; width: 4px; height: 4px; }
+  .parcel-puff span:nth-child(5) { --dx: -20px; --dy: 4px; }
+  .parcel-puff span:nth-child(6) { --dx: 11px; --dy: 8px; width: 4px; height: 4px; }
+  .parcel-card.is-delivered .parcel-puff span { animation: puff 520ms var(--ease-out) both; animation-delay: 140ms; }
+  @keyframes puff { 0% { opacity: .85; transform: translate(0, 0) scale(1); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.5); } }
+  .parcel-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .parcel-pct { font-size: 26px; font-weight: 500; line-height: 1; }
+  .parcel-meta { font-size: 12px; color: var(--ink-2); text-align: right; }
+
+  /* ============================================================
+     C — NIGHT GLOW
+     ============================================================ */
+  .night-card { position: relative; width: min(100%, 380px); overflow: hidden; isolation: isolate; padding: 18px; border-radius: 20px; background: #0b0c10; color: #f4f6ff; border: 1px solid rgba(255,255,255,.09); box-shadow: 0 24px 60px rgba(0,0,0,.38); display: flex; flex-direction: column; gap: 14px; transition: border-color 320ms var(--ease-out); font-family: var(--font-body); }
+  .night-card::before { content: ""; position: absolute; z-index: -1; inset: -30% -20% auto -20%; height: 80%; background: radial-gradient(circle at 30% 50%, rgba(74,126,255,.26), transparent 60%), radial-gradient(circle at 75% 40%, rgba(89,224,255,.16), transparent 55%); opacity: .55; transition: opacity 400ms var(--ease-out); pointer-events: none; }
+  .night-card[data-status="active"]::before { opacity: 1; }
+  .night-card[data-status="complete"] { border-color: rgba(140,255,193,.55); }
+  .night-card[data-status="complete"]::before { background: radial-gradient(circle at 35% 45%, rgba(92,255,178,.24), transparent 60%), radial-gradient(circle at 75% 45%, rgba(125,231,255,.14), transparent 55%); }
+  .night-head { display: flex; align-items: center; gap: 12px; }
+  .night-thumb { position: relative; width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.09); color: #b9c6ff; }
+  .night-thumb svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+  .night-thumb::after { content: ""; position: absolute; inset: -1px; border-radius: 12px; border: 1px solid transparent; }
+  .night-card[data-status="active"] .night-thumb::after { border-color: rgba(124,232,255,.45); animation: thumb-pulse 1.8s ease-in-out infinite; }
+  @keyframes thumb-pulse { 0%, 100% { opacity: .2; transform: scale(1); } 50% { opacity: .9; transform: scale(1.08); } }
+  .night-card[data-status="complete"] .night-thumb { color: #8cffc1; border-color: rgba(140,255,193,.4); background: rgba(140,255,193,.12); }
+  .night-title { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+  .night-title strong { font-size: 15px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+  .night-title span { font-size: 12px; color: rgba(230,236,255,.55); }
+  .night-badge { flex: none; font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; padding: 4px 9px; border-radius: var(--r-full); color: #9fd6ff; background: rgba(96,166,255,.14); border: 1px solid rgba(96,166,255,.28); }
+  .night-card[data-status="complete"] .night-badge { color: #8cffc1; background: rgba(140,255,193,.12); border-color: rgba(140,255,193,.35); }
+  .night-number { display: flex; align-items: baseline; gap: 4px; }
+  .night-number #nightPct { font-family: var(--font-mono); font-size: 46px; font-weight: 500; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .night-number small { font-family: var(--font-mono); font-size: 18px; color: rgba(230,236,255,.55); }
+  .night-number .night-state { margin-left: auto; font-size: 12px; color: rgba(230,236,255,.55); }
+  .night-card[data-status="complete"] #nightPct { color: #8cffc1; }
+  .night-ribbon { position: relative; height: 26px; display: flex; align-items: center; }
+  .night-ribbon__track { position: relative; width: 100%; height: 8px; border-radius: var(--r-full); background: rgba(255,255,255,.08); overflow: visible; }
+  .night-ribbon__fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: inherit; transform-origin: left center; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, #4a7eff, #62d9ff 70%, #9af3ff); box-shadow: 0 0 18px rgba(84,166,255,.65), 0 0 4px rgba(160,235,255,.8); }
+  .night-card[data-status="complete"] .night-ribbon__fill { background: linear-gradient(90deg, #58d59d, #8cffc1 70%, #d2ffe8); box-shadow: 0 0 20px rgba(115,255,183,.55); }
+  .night-ribbon__head { position: absolute; top: 50%; left: 0; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: #eaf7ff; border: 2px solid #7cdcff; box-shadow: 0 0 16px rgba(124,220,255,.95), 0 0 32px rgba(74,126,255,.7); transform: translateX(calc(var(--p, 0) * (100cqi - 18px))); container-type: normal; }
+  .night-ribbon__track { container-type: inline-size; }
+  .night-card[data-status="complete"] .night-ribbon__head { opacity: 0; }
+  .night-sparks { position: absolute; left: 0; right: 0; top: 50%; height: 0; pointer-events: none; }
+  .night-sparks span { position: absolute; right: 0; top: 0; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: #9ff1c9; opacity: 0; box-shadow: 0 0 8px rgba(140,255,193,.8); }
+  .night-sparks span:nth-child(1) { --sx: -16px; --sy: -22px; }
+  .night-sparks span:nth-child(2) { --sx: 10px; --sy: -30px; width: 3px; height: 3px; }
+  .night-sparks span:nth-child(3) { --sx: 26px; --sy: -12px; }
+  .night-sparks span:nth-child(4) { --sx: -32px; --sy: -8px; width: 3px; height: 3px; }
+  .night-sparks span:nth-child(5) { --sx: 4px; --sy: 22px; width: 3px; height: 3px; }
+  .night-sparks span:nth-child(6) { --sx: -22px; --sy: 15px; }
+  .night-sparks span:nth-child(7) { --sx: 18px; --sy: 14px; width: 3px; height: 3px; }
+  .night-sparks span:nth-child(8) { --sx: -8px; --sy: -14px; width: 5px; height: 5px; }
+  .night-sparks span:nth-child(9) { --sx: 34px; --sy: 2px; width: 2px; height: 2px; }
+  .night-sparks span:nth-child(10) { --sx: -40px; --sy: -16px; width: 2px; height: 2px; }
+  .night-card.is-done .night-sparks span { animation: night-spark 640ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 18ms); }
+  .night-sparks span:nth-child(1) { --i: 0; } .night-sparks span:nth-child(2) { --i: 1; } .night-sparks span:nth-child(3) { --i: 2; } .night-sparks span:nth-child(4) { --i: 3; } .night-sparks span:nth-child(5) { --i: 4; } .night-sparks span:nth-child(6) { --i: 5; } .night-sparks span:nth-child(7) { --i: 6; } .night-sparks span:nth-child(8) { --i: 7; } .night-sparks span:nth-child(9) { --i: 8; } .night-sparks span:nth-child(10) { --i: 9; }
+  @keyframes night-spark { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(.45); } }
+  .night-meta { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 12px; color: rgba(230,236,255,.68); }
+  .night-meta .night-eta { color: rgba(230,236,255,.42); }
+  .night-foot { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.07); font-size: 11px; color: rgba(230,236,255,.4); }
+  .night-foot .chev { letter-spacing: .18em; }
+  .night-card[data-status="complete"] .night-foot { color: rgba(140,255,193,.7); }
+
+  .footnote { margin-top: var(--sp-10); color: var(--ink-2); font-size: 12px; max-width: 80ch; }
+  .footnote code { font-family: var(--font-mono); font-size: 11px; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; }
+
+  @media (max-width: 720px) {
+    .concepts { grid-template-columns: 1fr; }
+    .concepts { max-width: 440px; margin: 0 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .night-card[data-status="active"] .night-thumb::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <svg class="brand-mark" viewBox="0 0 40 24" aria-hidden="true"><circle cx="6" cy="12" r="3.5"/><path d="M9.5 12h21"/><circle cx="34" cy="12" r="3.5"/></svg>
+    <strong class="brand-name">LocalShare</strong>
+    <span class="tag">Transfer animation concepts · mockup · nothing here is wired into the app yet</span>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Pick the feeling of a finished transfer.</h1>
+      <p>Three directions for the upload/download card. Each one is interactive: press <strong>Play upload</strong> or <strong>Play download</strong> and watch the full 0 → 100 → delivered moment. Tell me which direction (or mix) you want, and I'll wire that one into LocalShare.</p>
+    </div>
+
+    <div class="concepts">
+      <!-- ================= A ================= -->
+      <section class="concept" data-concept="wire">
+        <div class="concept__top">
+          <span class="concept__letter">A</span>
+          <h2>The Wire</h2>
+          <span class="concept__tag concept__tag--live">in the app now</span>
+        </div>
+        <p class="concept__note">Two device nodes, one line, a packet doing the work. Quiet, legible, zero surprises — the safest everyday card.</p>
+        <div class="stage">
+          <article class="wire-card" id="wireCard" data-status="ready" data-dir="out">
+            <header class="wire-card__head">
+              <div class="wire-card__title"><strong class="wire-card__file" id="wireFile">street-food-photo.jpg</strong><span class="wire-card__sub mono" id="wireSub">24.6 MB</span></div>
+              <span class="wire-card__status" id="wireStatus">Ready</span>
+            </header>
+            <p class="wire-card__route" id="wireRoute">This PC → Pixel 8 · 192.168.1.42</p>
+            <div class="wire-card__wire">
+              <span class="wire-node" id="wireFrom" title="This PC"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2.5 18.5h19"/></svg></span>
+              <div class="wire-track"><div class="wire-fill"></div><div class="wire-packet"></div></div>
+              <span class="wire-node wire-node--to" id="wireTo" title="Pixel 8"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></svg></span>
+            </div>
+            <div class="wire-card__meta">
+              <span class="wire-pct mono" id="wirePct">0%</span>
+              <span class="mono" id="wireBytes">0 B / 24.6 MB</span>
+              <span class="mono" id="wireSpeed">—</span>
+              <span class="mono" id="wireEta"></span>
+            </div>
+            <div class="wire-card__foot">
+              <button class="wire-cancel" type="button" tabindex="-1" aria-hidden="true">Cancel</button>
+              <span class="wire-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 7"/></svg></span>
+            </div>
+          </article>
+        </div>
+        <div class="controls">
+          <button class="btn btn--primary" data-play="wire" data-dir="out" type="button">Play upload</button>
+          <button class="btn btn--secondary" data-play="wire" data-dir="in" type="button">Play download</button>
+        </div>
+      </section>
+
+      <!-- ================= B ================= -->
+      <section class="concept" data-concept="parcel">
+        <div class="concept__top">
+          <span class="concept__letter">B</span>
+          <h2>Parcel &amp; Stamp</h2>
+          <span class="concept__tag">candidate · most character</span>
+        </div>
+        <p class="concept__note">The file becomes a little parcel that rides the route; a hand-drawn stamp thunks down when it lands. Warmer and more rewarding, still on-paper.</p>
+        <div class="stage">
+          <article class="parcel-card" id="parcelCard" data-status="ready" data-dir="out">
+            <header class="parcel-head">
+              <div class="parcel-thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg></div>
+              <div class="parcel-info"><strong id="parcelFile">street-food-photo.jpg</strong><span class="mono" id="parcelSub">24.6 MB · from This PC</span></div>
+              <span class="parcel-status" id="parcelStatus">Ready</span>
+            </header>
+            <div class="parcel-field">
+              <svg class="parcel-route" viewBox="0 0 360 132" preserveAspectRatio="none" aria-hidden="true">
+                <path class="parcel-path-bg" d="M44 84 C 118 14, 242 14, 316 84"/>
+                <path class="parcel-path-fill" id="parcelPathFill" d="M44 84 C 118 14, 242 14, 316 84"/>
+              </svg>
+              <span class="parcel-here parcel-here--from" id="parcelFrom"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2.5 18.5h19"/></svg>This PC</span>
+              <span class="parcel-here parcel-here--to" id="parcelTo">Pixel 8<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></svg></span>
+              <div class="parcel-box" id="parcelBox"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="1.5"/><path d="M3.5 9l8.5 6 8.5-6"/></svg></div>
+              <div class="parcel-seal"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><path d="M19 33l9 9 18-21"/></svg><span id="parcelSealText">SENT</span></div>
+              <div class="parcel-puff" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="parcel-foot">
+              <span class="parcel-pct mono" id="parcelPct">0%</span>
+              <span class="parcel-meta mono" id="parcelMeta">ready when you are</span>
+            </div>
+          </article>
+        </div>
+        <div class="controls">
+          <button class="btn btn--primary" data-play="parcel" data-dir="out" type="button">Play upload</button>
+          <button class="btn btn--secondary" data-play="parcel" data-dir="in" type="button">Play download</button>
+        </div>
+      </section>
+
+      <!-- ================= C ================= -->
+      <section class="concept" data-concept="night">
+        <div class="concept__top">
+          <span class="concept__letter">C</span>
+          <h2>Night Glow</h2>
+          <span class="concept__tag">candidate · closest to reference</span>
+        </div>
+        <p class="concept__note">The Sean Galt-style big moment: a dark glass card, huge tabular percentage, a glowing ribbon that turns mint and throws sparks on completion.</p>
+        <div class="stage" style="background: #171712;">
+          <article class="night-card" id="nightCard" data-status="ready" data-dir="out">
+            <header class="night-head">
+              <div class="night-thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg></div>
+              <div class="night-title"><strong id="nightFile">street-food-photo.jpg</strong><span id="nightSub">24.6 MB · JPEG</span></div>
+              <span class="night-badge" id="nightBadge">Ready</span>
+            </header>
+            <div class="night-number"><span id="nightPct">0</span><small>%</small><span class="night-state" id="nightState">tap play</span></div>
+            <div class="night-ribbon">
+              <div class="night-ribbon__track"><div class="night-ribbon__fill"></div><div class="night-ribbon__head"></div></div>
+              <div class="night-sparks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="night-meta"><span id="nightSpeed">—</span><span class="night-eta" id="nightEta"></span></div>
+            <div class="night-foot"><span id="nightFoot">On-device · nothing hits the cloud</span><span class="chev">•••</span></div>
+          </article>
+        </div>
+        <div class="controls">
+          <button class="btn btn--primary" data-play="night" data-dir="out" type="button">Play upload</button>
+          <button class="btn btn--secondary" data-play="night" data-dir="in" type="button">Play download</button>
+        </div>
+      </section>
+    </div>
+
+    <p class="footnote">Mockup file: <code>E:\Opencode directory\localshare-mockup\index.html</code> (also saved under <code>D:\LocalShare\docs\mockups\</code>). Fonts are the bundled LocalShare fonts. Nothing here changes the app until you choose.</p>
+  </main>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DURATION = reduce ? 500 : 3800;
+
+  function formatBytes(n) {
+    n = Number(n || 0);
+    if (n < 1024) return n + ' B';
+    var u = ['KB', 'MB', 'GB', 'TB'], i = -1;
+    do { n /= 1024; i++; } while (n >= 1024 && i < u.length - 1);
+    return (n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(1) : n.toFixed(2)) + ' ' + u[i];
+  }
+  function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function setup(direction) {
+    if (direction === 'in') {
+      return { dir: 'in', file: 'voice-note-04.m4a', size: 8.2 * 1024 * 1024, kind: 'M4A audio', from: 'Test Desk', to: 'This phone', statusActive: 'Receiving', statusDone: 'Received', seal: 'RECEIVED', badgeActive: 'Receiving', badgeDone: 'Received', nightStateActive: 'receiving', nightStateDone: 'received', route: 'Test Desk → This phone · 192.168.1.42', sub: 'from Test Desk' };
+    }
+    return { dir: 'out', file: 'street-food-photo.jpg', size: 24.6 * 1024 * 1024, kind: 'JPEG image', from: 'This PC', to: 'Pixel 8', statusActive: 'Sending', statusDone: 'Delivered', seal: 'SENT', badgeActive: 'Sending', badgeDone: 'Delivered', nightStateActive: 'sending', nightStateDone: 'delivered', route: 'This PC → Pixel 8 · 192.168.1.42', sub: 'from This PC' };
+  }
+
+  var laptop = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2.5 18.5h19"/></svg>';
+  var phone = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17.5h2"/></svg>';
+
+  /* ---------------- A · The Wire ---------------- */
+  var wire = {
+    card: document.getElementById('wireCard'),
+    raf: 0,
+    play: function (dir) {
+      cancelAnimationFrame(this.raf);
+      var s = setup(dir), card = this.card;
+      card.dataset.dir = s.dir;
+      card.dataset.status = 'active';
+      card.classList.remove('is-landed', 'is-fast');
+      void card.offsetWidth;
+      document.getElementById('wireFile').textContent = s.file;
+      document.getElementById('wireSub').textContent = formatBytes(s.size);
+      document.getElementById('wireRoute').textContent = s.route;
+      document.getElementById('wireStatus').textContent = s.statusActive;
+      document.getElementById('wireFrom').innerHTML = s.dir === 'out' ? laptop : phone;
+      document.getElementById('wireTo').innerHTML = s.dir === 'out' ? phone : laptop;
+      document.getElementById('wireFrom').title = s.from;
+      document.getElementById('wireTo').title = s.to;
+      var speedBase = s.dir === 'out' ? 17.5 : 9.4;
+      var start = performance.now(), self = this;
+      function frame(now) {
+        var t = Math.min(1, (now - start) / DURATION), e = easeInOut(t);
+        var speed = (speedBase * (0.86 + 0.18 * Math.sin(t * 11))) * 1024 * 1024;
+        card.style.setProperty('--p', e.toFixed(4));
+        card.classList.toggle('is-fast', t < 1 && speed > 4 * 1024 * 1024);
+        document.getElementById('wirePct').textContent = Math.round(e * 100) + '%';
+        document.getElementById('wireBytes').textContent = formatBytes(e * s.size) + ' / ' + formatBytes(s.size);
+        document.getElementById('wireSpeed').textContent = t < 1 ? formatBytes(speed) + '/s' : formatBytes(speedBase * 1024 * 1024) + '/s';
+        document.getElementById('wireEta').textContent = t < 1 && e < 1 ? Math.max(1, Math.ceil((s.size - e * s.size) / speed)) + 's left' : '';
+        if (t < 1) { self.raf = requestAnimationFrame(frame); return; }
+        card.dataset.status = 'complete';
+        card.classList.remove('is-fast');
+        card.classList.add('is-landed');
+        document.getElementById('wireStatus').textContent = s.statusDone;
+        document.getElementById('wirePct').textContent = '100%';
+        document.getElementById('wireBytes').textContent = formatBytes(s.size) + ' / ' + formatBytes(s.size);
+        document.getElementById('wireEta').textContent = '';
+      }
+      this.raf = requestAnimationFrame(frame);
+    }
+  };
+
+  /* ---------------- B · Parcel & Stamp ---------------- */
+  var parcel = {
+    card: document.getElementById('parcelCard'),
+    box: document.getElementById('parcelBox'),
+    path: document.getElementById('parcelPathFill'),
+    svg: document.querySelector('.parcel-route'),
+    raf: 0,
+    play: function (dir) {
+      cancelAnimationFrame(this.raf);
+      var s = setup(dir), card = this.card, path = this.path, box = this.box;
+      var len = path.getTotalLength();
+      this.len = len;
+      path.style.setProperty('--len', len);
+      path.style.setProperty('--off', len);
+      card.dataset.dir = s.dir;
+      card.dataset.status = 'active';
+      card.classList.remove('is-delivered');
+      void card.offsetWidth;
+      document.getElementById('parcelFile').textContent = s.file;
+      document.getElementById('parcelSub').textContent = formatBytes(s.size) + ' · ' + s.sub;
+      document.getElementById('parcelStatus').textContent = s.statusActive;
+      document.getElementById('parcelSealText').textContent = s.seal;
+      document.getElementById('parcelFrom').innerHTML = (s.dir === 'out' ? laptop : phone) + s.from;
+      document.getElementById('parcelTo').innerHTML = s.to + (s.dir === 'out' ? phone : laptop);
+      document.getElementById('parcelPct').textContent = '0%';
+      document.getElementById('parcelMeta').textContent = 'preparing the route…';
+      box.style.opacity = '1';
+      box.style.left = '12.22%';
+      box.style.top = '63.64%';
+      var speedBase = s.dir === 'out' ? 16.8 : 8.9;
+      var start = performance.now(), self = this;
+      function frame(now) {
+        var t = Math.min(1, (now - start) / DURATION), e = easeInOut(t);
+        var pt = path.getPointAtLength(len * e);
+        var ahead = path.getPointAtLength(Math.min(len, len * e + 2));
+        var angle = Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * 180 / Math.PI;
+        box.style.left = (pt.x / 360 * 100) + '%';
+        box.style.top = (pt.y / 132 * 100) + '%';
+        box.style.transform = 'rotate(' + angle.toFixed(1) + 'deg)';
+        path.style.setProperty('--off', (len * (1 - e)).toFixed(1));
+        document.getElementById('parcelPct').textContent = Math.round(e * 100) + '%';
+        var speed = speedBase * (0.82 + 0.22 * Math.sin(t * 9)) * 1024 * 1024;
+        document.getElementById('parcelMeta').textContent = t < 1
+          ? formatBytes(speed) + '/s · ' + formatBytes(e * s.size) + ' of ' + formatBytes(s.size)
+          : 'landed · ' + formatBytes(s.size);
+        if (t < 1) { self.raf = requestAnimationFrame(frame); return; }
+        card.dataset.status = 'complete';
+        card.classList.add('is-delivered');
+        document.getElementById('parcelStatus').textContent = s.statusDone;
+        document.getElementById('parcelPct').textContent = '100%';
+      }
+      this.raf = requestAnimationFrame(frame);
+    }
+  };
+
+  /* ---------------- C · Night Glow ---------------- */
+  var night = {
+    card: document.getElementById('nightCard'),
+    raf: 0,
+    play: function (dir) {
+      cancelAnimationFrame(this.raf);
+      var s = setup(dir), card = this.card;
+      card.dataset.dir = s.dir;
+      card.dataset.status = 'active';
+      card.classList.remove('is-done');
+      void card.offsetWidth;
+      document.getElementById('nightFile').textContent = s.file;
+      document.getElementById('nightSub').textContent = formatBytes(s.size) + ' · ' + s.kind;
+      document.getElementById('nightBadge').textContent = s.badgeActive;
+      document.getElementById('nightState').textContent = s.nightStateActive;
+      document.getElementById('nightSpeed').textContent = '0 MB/s';
+      document.getElementById('nightEta').textContent = '';
+      document.getElementById('nightFoot').textContent = 'On-device · nothing hits the cloud';
+      document.getElementById('nightPct').textContent = '0';
+      card.style.setProperty('--p', '0');
+      var speedBase = s.dir === 'out' ? 21.4 : 11.2;
+      var start = performance.now(), self = this;
+      function frame(now) {
+        var t = Math.min(1, (now - start) / DURATION), e = easeInOut(t);
+        var speed = speedBase * (0.84 + 0.2 * Math.sin(t * 12)) * 1024 * 1024;
+        card.style.setProperty('--p', e.toFixed(4));
+        document.getElementById('nightPct').textContent = String(Math.round(e * 100));
+        document.getElementById('nightSpeed').textContent = formatBytes(speed) + '/s';
+        document.getElementById('nightEta').textContent = t < 1 && e < 1
+          ? Math.max(1, Math.ceil((s.size - e * s.size) / speed)) + 's left · ' + formatBytes(e * s.size) + ' / ' + formatBytes(s.size)
+          : '';
+        if (t < 1) { self.raf = requestAnimationFrame(frame); return; }
+        card.dataset.status = 'complete';
+        card.classList.add('is-done');
+        document.getElementById('nightBadge').textContent = s.badgeDone;
+        document.getElementById('nightState').textContent = s.nightStateDone;
+        document.getElementById('nightPct').textContent = '100';
+        document.getElementById('nightSpeed').textContent = formatBytes(s.size) + ' · ' + formatBytes(speedBase * 1024 * 1024) + '/s avg';
+        document.getElementById('nightFoot').textContent = s.dir === 'out' ? 'Delivered to ' + s.to + ' · on-device' : 'Received from ' + s.from + ' · saved';
+      }
+      this.raf = requestAnimationFrame(frame);
+    }
+  };
+
+  var players = { wire: wire, parcel: parcel, night: night };
+  document.querySelectorAll('[data-play]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var which = btn.dataset.play, dir = btn.dataset.dir;
+      players[which].play(dir);
+    });
+  });
+})();
+</script>
+</body>
+</html>

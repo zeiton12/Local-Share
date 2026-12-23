@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalShare — Night Glow · live rainbow download</title>
+<style>
+  @font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('fonts/newsreader-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('fonts/plex-sans-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/plex-mono-400.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/plex-mono-500.woff2') format('woff2'); }
+
+  :root {
+    --paper: #f3eee4; --surface: #fbf8f1; --surface-2: #efe9dc; --ink: #1c1b17; --ink-2: #575247;
+    --rule: #d6cfc1; --rule-strong: #b3aa98; --accent: #b83a1e; --accent-hover: #9d2f16; --accent-ink: #fff8f0;
+    --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-body: 'IBM Plex Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .masthead { display: flex; align-items: center; gap: 12px; padding: 18px clamp(16px, 3vw, 40px); border-bottom: 1px solid var(--rule); }
+  .brand-mark { width: 40px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; flex: none; }
+  .brand-mark circle:last-child { fill: var(--accent); stroke: var(--accent); }
+  .brand-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; line-height: 1; }
+  .masthead .tag { margin-left: auto; color: var(--ink-2); font-size: 12px; text-align: right; }
+
+  main { max-width: 1440px; margin: 0 auto; padding: 30px clamp(16px, 3vw, 40px) 64px; }
+  .intro { max-width: 880px; margin-bottom: 20px; }
+  .intro h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2rem, 3.4vw, 2.65rem); line-height: 1.05; letter-spacing: -.02em; margin: 0; }
+  .intro p { margin: 12px 0 0; color: var(--ink-2); font-size: 16px; max-width: 78ch; }
+  .intro strong { color: var(--ink); font-weight: 500; }
+
+  .toolbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+  .toolbar .hint { color: var(--ink-2); font-size: 12.5px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 14px; border: 1px solid transparent; border-radius: 10px; background: transparent; font-size: 13px; font-weight: 500; transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 140ms var(--ease-out); }
+  .btn:hover { background: var(--surface); }
+  .btn:active { transform: translateY(1px); }
+  .btn--primary { background: var(--accent); color: var(--accent-ink); }
+  .btn--primary:hover { background: var(--accent-hover); }
+  .btn--secondary { border-color: var(--rule-strong); background: var(--surface); }
+  .btn--secondary:hover { background: var(--paper); }
+
+  .variants { display: grid; grid-template-columns: repeat(auto-fit, minmax(352px, 1fr)); gap: 24px; align-items: start; }
+  .variant { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .variant__top { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+  .letter { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); border: 1px solid var(--rule-strong); border-radius: 6px; padding: 1px 6px; }
+  .variant__top h2 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.45rem; letter-spacing: -.01em; }
+  .variant__tag { font-size: 11px; font-weight: 500; border: 1px solid var(--rule-strong); border-radius: 999px; padding: 1px 9px; color: var(--ink-2); }
+  .variant__note { margin: 0; color: var(--ink-2); font-size: 13px; min-height: 76px; }
+  .stage { display: grid; place-items: center; padding: 20px 14px; background: #141510; border: 1px solid #24261f; border-radius: 16px; min-height: 310px; overflow: hidden; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* ============================================================
+     Night Glow card (shared shell, from the combined mockup)
+     ============================================================ */
+  .night-grid-card {
+    position: relative; width: min(100%, 410px); padding: 18px 18px 14px; border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, .09); background: #0b0c10; color: #f4f6ff;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .4);
+    display: flex; flex-direction: column; gap: 12px; overflow: hidden; isolation: isolate;
+    transition: border-color 320ms var(--ease-out), box-shadow 320ms var(--ease-out);
+  }
+  .night-grid-card::before {
+    content: ""; position: absolute; z-index: -1; left: -20%; right: -20%; top: -35%; height: 75%;
+    background: radial-gradient(circle at 30% 50%, rgba(74, 126, 255, .22), transparent 60%), radial-gradient(circle at 72% 45%, rgba(89, 224, 255, .12), transparent 55%);
+    opacity: .55; transition: opacity 400ms var(--ease-out); pointer-events: none;
+  }
+  .night-grid-card[data-status="active"]::before { opacity: 1; }
+  .night-head { display: flex; align-items: center; gap: 12px; }
+  .night-thumb { position: relative; width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 12px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .09); color: #b9c6ff; }
+  .night-thumb > svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+  .night-thumb .done-badge { position: absolute; inset: -1px; display: grid; place-items: center; border-radius: 12px; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .45); color: #fff; opacity: 0; transform: scale(.6); }
+  .night-thumb .done-badge svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .night-title { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+  .night-title strong { font-size: 16px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
+  .night-title span { font-size: 12px; color: rgba(230, 236, 255, .55); }
+  .night-right { flex: none; display: flex; flex-direction: column; align-items: flex-end; line-height: 1; gap: 4px; }
+  .night-pct { font-family: var(--font-mono); font-size: 32px; font-weight: 500; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .night-state { font-size: 11px; color: rgba(230, 236, 255, .52); }
+  .night-foot { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 11.5px; color: rgba(230, 236, 255, .68); }
+  .night-foot span:last-child { color: rgba(230, 236, 255, .5); text-align: right; }
+
+  /* ---------------- 8 × 40 pixel wall ---------------- */
+  .grid-field { position: relative; padding: 6px 0 4px; }
+  .grid-glow-layer { position: absolute; left: 0; right: 0; top: 6px; bottom: 4px; z-index: 0; overflow: hidden; pointer-events: none; border-radius: 4px; }
+  .row-glow { position: absolute; width: 30%; height: 26%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(ellipse, hsl(var(--h, 210deg) 95% 62% / .42), transparent 70%); opacity: 0; pointer-events: none; }
+  .pixel-grid { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 3px; width: 100%; }
+  .pixel-row { display: grid; grid-template-columns: repeat(40, minmax(0, 1fr)); gap: 3px; }
+  .pixel-row .cell {
+    aspect-ratio: 1 / 1; border-radius: 1.5px;
+    background: rgba(255, 255, 255, .065);
+    transform: scale(.82);
+    transition: background-color 110ms linear, transform 130ms var(--ease-out), box-shadow 120ms linear;
+    will-change: transform, background-color;
+  }
+  .pixel-row .cell.lit {
+    background: hsl(var(--h, 210deg) 92% 62%);
+    transform: scale(1);
+    box-shadow: 0 0 3px hsl(var(--h, 210deg) 95% 60% / .55);
+  }
+  .pixel-row .cell.lit.hot {
+    background: hsl(var(--h, 210deg) 100% 88%);
+    box-shadow: 0 0 6px hsl(var(--h, 210deg) 100% 80% / .95);
+  }
+  .grid-particles { position: absolute; left: 0; right: 0; top: 6px; bottom: 4px; z-index: 2; pointer-events: none; overflow: visible; }
+  .grid-particles span {
+    position: absolute;
+    left: calc(var(--rp, 0) * 100% + var(--px, 0px));
+    top: calc(var(--rowTop, 50%) + var(--py, 0px));
+    width: var(--sz, 3px); height: var(--sz, 3px);
+    margin: calc(var(--sz, 3px) / -2);
+    border-radius: 1px;
+    background: hsl(var(--h, 210deg) 95% 72%);
+    box-shadow: 0 0 6px hsl(var(--h, 210deg) 100% 65% / .8);
+    opacity: 0; visibility: hidden; pointer-events: none;
+  }
+  .night-grid-card[data-status="active"] .grid-particles span { animation: pixel-spark var(--dur, 900ms) linear var(--delay, 0ms) infinite; }
+  @keyframes pixel-spark {
+    0% { opacity: 0; transform: translate(0, 0) scale(.55) rotate(0deg); }
+    18% { opacity: .95; }
+    100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -22px)) scale(.25) rotate(var(--rot, 70deg)); }
+  }
+
+  /* ---------------- Live rainbow treatment ---------------- */
+  .rainbow-card[data-status="active"] .rainbow-live,
+  .rainbow-card[data-status="complete"] .rainbow-live {
+    animation: live-hue 8s linear infinite;
+  }
+  .rainbow-card[data-status="active"]::before,
+  .rainbow-card[data-status="complete"]::before {
+    animation: live-hue 8s linear infinite;
+  }
+  @keyframes live-hue {
+    from { filter: hue-rotate(0deg) saturate(1.08); }
+    to { filter: hue-rotate(360deg) saturate(1.08); }
+  }
+  .rainbow-card[data-status="complete"] {
+    border-color: rgba(255, 255, 255, .34);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .4), 0 0 46px rgba(190, 220, 255, .14);
+  }
+  .rainbow-card[data-status="complete"] .night-pct { color: #fff; text-shadow: 0 0 18px rgba(255, 255, 255, .28); }
+  .rainbow-card[data-status="complete"] .night-state { color: rgba(255, 255, 255, .78); }
+  .rainbow-card[data-status="complete"] .night-foot span:last-child { color: rgba(255, 255, 255, .74); }
+  .rainbow-card.is-done .night-thumb .done-badge { animation: badge-pop 420ms var(--ease-out) both; animation-delay: 160ms; }
+  @keyframes badge-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+
+  /* completion burst — one hue per spark */
+  .night-burst { position: absolute; right: 0; top: 50%; width: 0; height: 0; z-index: 3; pointer-events: none; }
+  .night-burst span { position: absolute; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: hsl(var(--h, 150deg) 100% 72%); opacity: 0; box-shadow: 0 0 8px hsl(var(--h, 150deg) 100% 65% / .85); }
+  .night-burst span:nth-child(1) { --bx: -38px; --by: -30px; --i: 0; --h: 0deg; }
+  .night-burst span:nth-child(2) { --bx: -18px; --by: -44px; --i: 1; --h: 32deg; width: 3px; height: 3px; }
+  .night-burst span:nth-child(3) { --bx: 2px; --by: -38px; --i: 2; --h: 58deg; }
+  .night-burst span:nth-child(4) { --bx: 20px; --by: -28px; --i: 3; --h: 95deg; width: 3px; height: 3px; }
+  .night-burst span:nth-child(5) { --bx: 30px; --by: -8px; --i: 4; --h: 135deg; }
+  .night-burst span:nth-child(6) { --bx: -46px; --by: -10px; --i: 5; --h: 165deg; width: 3px; height: 3px; }
+  .night-burst span:nth-child(7) { --bx: 6px; --by: 26px; --i: 6; --h: 195deg; width: 3px; height: 3px; }
+  .night-burst span:nth-child(8) { --bx: -24px; --by: 22px; --i: 7; --h: 222deg; }
+  .night-burst span:nth-child(9) { --bx: 22px; --by: 18px; --i: 8; --h: 258deg; width: 3px; height: 3px; }
+  .night-burst span:nth-child(10) { --bx: -60px; --by: 8px; --i: 9; --h: 288deg; width: 3px; height: 3px; }
+  .night-burst span:nth-child(11) { --bx: -10px; --by: 34px; --i: 10; --h: 318deg; width: 5px; height: 5px; }
+  .night-burst span:nth-child(12) { --bx: 14px; --by: -50px; --i: 11; --h: 342deg; width: 2px; height: 2px; }
+  .rainbow-card.is-done .night-burst span { animation: night-burst 660ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 16ms); }
+  @keyframes night-burst { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 18% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--bx), var(--by)) scale(.4); } }
+
+  .footnote { margin-top: 34px; color: var(--ink-2); font-size: 12px; max-width: 100ch; }
+  .footnote code { font-family: var(--font-mono); font-size: 11px; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; }
+
+  @media (max-width: 780px) {
+    .masthead .tag { display: none; }
+    .variants { max-width: 460px; margin: 0 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rainbow-card[data-status="active"] .rainbow-live,
+    .rainbow-card[data-status="complete"] .rainbow-live,
+    .rainbow-card[data-status="active"]::before,
+    .rainbow-card[data-status="complete"]::before { animation: none; }
+    .night-grid-card[data-status="active"] .grid-particles span { animation: none; }
+    .rainbow-card.is-done .night-burst span { animation-duration: .01ms; }
+  }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <svg class="brand-mark" viewBox="0 0 40 24" aria-hidden="true"><circle cx="6" cy="12" r="3.5"/><path d="M9.5 12h21"/><circle cx="34" cy="12" r="3.5"/></svg>
+    <strong class="brand-name">LocalShare</strong>
+    <span class="tag">Night Glow × Pixel Wall · live rainbow download mockup · mockup only</span>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Download gets its own light.</h1>
+      <p><strong>Night Glow × Pixel Wall</strong> is the chosen transfer card — upload (sending) stays the blue glass wall from the combined mockup. For <strong>download (receiving)</strong>, the lit squares are painted with a <strong>living rainbow</strong>: no arc, no rainbow shape — just saturated spectrum colors flowing through the 8 × 40 wall while it fills. Three ways to make it live; press <strong>Play all three</strong> to compare, or replay one on its own.</p>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn--primary" id="playAll" type="button">Play all three</button>
+      <span class="hint">Same fill rule as approved: staggered fast/slow opening → fresh random speeds → 320/320 at 100%. Hues keep flowing live after landing.</span>
+    </div>
+
+    <div class="variants" id="variants"></div>
+
+    <p class="footnote">Mockup: <code>E:\Opencode directory\localshare-mockup\rainbow.html</code> · archived at <code>D:\LocalShare\docs\mockups\night-glow-rainbow-download-mockup.html</code>. Upload (sending) keeps the blue Night Glow look; download (receiving) picks one of A / B / C. Nothing here is wired into LocalShare yet.</p>
+  </main>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DURATION = reduce ? 500 : 4200;
+  var OPENING_MS = Math.round(DURATION * 0.16);
+  var COLS = 40, ROWS = 8;
+
+  function formatBytes(n) {
+    n = Number(n || 0);
+    if (n < 1024) return n + ' B';
+    var u = ['KB', 'MB', 'GB', 'TB'], i = -1;
+    do { n /= 1024; i++; } while (n >= 1024 && i < u.length - 1);
+    return (n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(1) : n.toFixed(2)) + ' ' + u[i];
+  }
+  function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function rnd(seed) { var x = Math.sin(seed * 12.9898) * 43758.5453; return x - Math.floor(x); }
+  function shuffle(arr) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
+
+  // Three ways to colour the lit squares with a living rainbow.
+  var VARIANTS = [
+    {
+      id: 'drift', letter: 'A', title: 'Spectrum Drift',
+      tag: 'vertical rainbow bands · flowing',
+      note: 'A full red → violet spectrum spread across the 40 columns, drifting slowly sideways over time. Early rows light warm colors first; the wall passes through the whole spectrum as it fills. Cleanest and most legible as “rainbow”.',
+      hue: function (r, c) { return (c / COLS) * 360; }
+    },
+    {
+      id: 'prism', letter: 'B', title: 'Prism Wave',
+      tag: 'diagonal rainbow bands · flowing',
+      note: 'Each row is offset from the one above by 36°, so rainbow bands run diagonally across the wall and slide through it live. More shimmer and energy — busier than A.',
+      hue: function (r, c) { return (c / COLS) * 360 + r * 36; }
+    },
+    {
+      id: 'ribbons', letter: 'C', title: 'Row Ribbons',
+      tag: 'eight rainbow rows · flowing',
+      note: 'Each row keeps its own hue (45° apart, spanning the full wheel) with a touch of drift along its length. Reads as eight colored ribbons racing left → right; the rainbow comes from the rows instead of the columns.',
+      hue: function (r, c) { return r * 45 + c * 1.5; }
+    }
+  ];
+
+  var DOWNLOAD = { file: 'trip-video-final.mp4', size: 1.24 * 1024 * 1024 * 1024, kind: '4K video', speedBase: 92.4 };
+
+  var BURST = '<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>';
+
+  function cardMarkup() {
+    return '' +
+      '<article class="night-grid-card rainbow-card transfer-card" data-status="ready" data-dir="in">' +
+        '<header class="night-head">' +
+          '<div class="night-thumb">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>' +
+            '<span class="done-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 7"/></svg></span>' +
+          '</div>' +
+          '<div class="night-title"><strong class="t-file"></strong><span class="t-sub"></span></div>' +
+          '<div class="night-right"><span class="night-pct t-pct">0%</span><span class="night-state t-state">Ready</span></div>' +
+        '</header>' +
+        '<div class="grid-field">' +
+          '<div class="grid-glow-layer rainbow-live" aria-hidden="true"></div>' +
+          '<div class="pixel-grid rainbow-live" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Download progress"></div>' +
+          '<div class="grid-particles rainbow-live" aria-hidden="true"></div>' +
+          '<div class="night-burst" aria-hidden="true">' + BURST + '</div>' +
+        '</div>' +
+        '<footer class="night-foot"><span class="t-bytes"></span><span class="t-meta"></span></footer>' +
+      '</article>';
+  }
+
+  // Same 8 × 40 wall fill as the approved combined mockup:
+  // staggered fast/slow opening → last first-column square closes it →
+  // fresh independent random speeds, landing between ~78% and 100%.
+  function createGrid(card, variant) {
+    var gridEl = card.querySelector('.pixel-grid');
+    var glowLayer = card.querySelector('.grid-glow-layer');
+    var particlesEl = card.querySelector('.grid-particles');
+    var rows = [];
+    for (var r = 0; r < ROWS; r++) {
+      var rowEl = document.createElement('div');
+      rowEl.className = 'pixel-row';
+      gridEl.appendChild(rowEl);
+      var cells = [];
+      for (var c = 0; c < COLS; c++) {
+        var span = document.createElement('span');
+        span.className = 'cell';
+        span.style.setProperty('--col', c);
+        span.style.setProperty('--h', variant.hue(r, c).toFixed(1) + 'deg');
+        rowEl.appendChild(span);
+        cells.push({ el: span, col: c, threshold: 0, lit: false, hot: false });
+      }
+      var glow = document.createElement('div');
+      glow.className = 'row-glow';
+      glow.style.top = ((r + 0.5) / ROWS * 100) + '%';
+      glowLayer.appendChild(glow);
+      rows.push({ r: r, cells: cells, glow: glow, tag: 'slow', spawnAt: 0, openTarget: 1, frontier: 0, rp: 0 });
+    }
+    var particles = [];
+    for (var i = 0; i < 38; i++) {
+      var p = document.createElement('span');
+      var prow = Math.floor(rnd(i * 3.37 + 1.9) * ROWS);
+      var ang = rnd(i * 2.3 + 0.7) * Math.PI * 2;
+      var dist = 9 + rnd(i * 5.1 + 2.2) * 22;
+      p.style.setProperty('--rowTop', (((prow + 0.5) / ROWS) * 100).toFixed(2) + '%');
+      p.style.setProperty('--px', (rnd(i * 1.7 + 1.1) * 18 - 9).toFixed(1) + 'px');
+      p.style.setProperty('--py', (rnd(i * 4.3 + 0.4) * 24 - 12).toFixed(1) + 'px');
+      p.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+      p.style.setProperty('--dy', (-Math.abs(Math.sin(ang)) * dist * 1.15 - 8).toFixed(1) + 'px');
+      p.style.setProperty('--rot', Math.round(rnd(i) * 140 - 70) + 'deg');
+      p.style.setProperty('--sz', (2 + rnd(i * 3.1) * 2.6).toFixed(1) + 'px');
+      p.style.setProperty('--delay', Math.round(rnd(i * 6.7) * 900) + 'ms');
+      p.style.setProperty('--dur', Math.round(620 + rnd(i * 8.9) * 640) + 'ms');
+      p.style.setProperty('--rp', '0');
+      p.style.setProperty('--h', variant.hue(prow, 0).toFixed(1) + 'deg');
+      particlesEl.appendChild(p);
+      particles.push({ el: p, row: prow });
+    }
+    var openingEnd = OPENING_MS;
+    var opening = true;
+    var postReady = false;
+
+    function frontierAt(row, elapsed) {
+      if (elapsed < row.spawnAt) return 0;
+      var denom = openingEnd - row.spawnAt;
+      if (denom <= 0.001) return 1;
+      var k = Math.min(1, (Math.min(elapsed, openingEnd) - row.spawnAt) / denom);
+      return 1 + k * (row.openTarget - 1);
+    }
+    function paintCell(cell, lit, hot) {
+      if (lit !== cell.lit) { cell.lit = lit; cell.el.classList.toggle('lit', lit); }
+      if (hot !== cell.hot) { cell.hot = hot; cell.el.classList.toggle('hot', hot); }
+    }
+    function closeOpening(e) {
+      opening = false;
+      postReady = true;
+      rows.forEach(function (row) {
+        row.frontier = frontierAt(row, openingEnd);
+        var F = row.frontier;
+        var endP = 0.78 + Math.random() * 0.22;
+        if (endP <= e + 0.08) endP = Math.min(1, e + 0.12 + Math.random() * 0.08);
+        var spanCols = COLS - F;
+        var prevT = e - 1e-6;
+        for (var c = 0; c < COLS; c++) {
+          if (c + 1 <= F + 1e-6) { row.cells[c].threshold = -1; continue; }
+          var base = e + ((c + 1 - F) / spanCols) * (endP - e);
+          var spacing = (endP - e) / spanCols;
+          var t = base + (Math.random() - 0.5) * spacing * 0.3;
+          t = Math.max(prevT + spacing * 0.05, Math.min(endP, t));
+          row.cells[c].threshold = t;
+          prevT = t;
+        }
+      });
+    }
+
+    return {
+      begin: function () {
+        var fast = [];
+        rows.forEach(function (row) { if (Math.random() < 0.5) fast.push(row.r); });
+        while (fast.length < 2) {
+          var cand = Math.floor(Math.random() * ROWS);
+          if (fast.indexOf(cand) === -1) fast.push(cand);
+        }
+        while (fast.length > 6) fast.splice(Math.floor(Math.random() * fast.length), 1);
+        var lastSlow = -1, lastSlowAt = -1;
+        rows.forEach(function (row) {
+          var isFast = fast.indexOf(row.r) !== -1;
+          row.tag = isFast ? 'fast' : 'slow';
+          row.spawnAt = isFast
+            ? (0.02 + Math.random() * 0.54) * OPENING_MS
+            : (0.44 + Math.random() * 0.50) * OPENING_MS;
+          row.openTarget = isFast ? 4 + Math.random() * 2 : 1.15 + Math.random() * 0.85;
+          if (!isFast && row.spawnAt > lastSlowAt) { lastSlowAt = row.spawnAt; lastSlow = row.r; }
+          row.frontier = 0; row.rp = 0;
+          row.glow.style.opacity = '0';
+          row.glow.style.left = '0%';
+          row.cells.forEach(function (cell) {
+            cell.threshold = 0;
+            if (cell.lit) { cell.lit = false; cell.el.classList.remove('lit'); }
+            if (cell.hot) { cell.hot = false; cell.el.classList.remove('hot'); }
+          });
+        });
+        if (lastSlow !== -1) rows[lastSlow].spawnAt = (0.95 + Math.random() * 0.04) * OPENING_MS;
+        openingEnd = 0;
+        rows.forEach(function (row) { if (row.spawnAt > openingEnd) openingEnd = row.spawnAt; });
+        opening = true; postReady = false;
+        particles.forEach(function (p) { p.el.style.visibility = 'hidden'; p.el.style.setProperty('--rp', '0'); });
+      },
+      update: function (e, elapsed) {
+        if (typeof elapsed !== 'number') elapsed = e >= 1 ? DURATION : 0;
+        if (opening && elapsed >= openingEnd) closeOpening(e);
+        var litTotal = 0;
+        var rowProgress = [];
+        var rowHue = [];
+        rows.forEach(function (row) {
+          var frontierCol = 0;
+          if (opening) {
+            var f = frontierAt(row, elapsed);
+            row.frontier = f;
+            frontierCol = f;
+            row.cells.forEach(function (cell) {
+              var lit = f > 0 && (cell.col + 1) <= f + 1e-9;
+              var hot = lit && elapsed < openingEnd && (f - (cell.col + 1)) < 0.9;
+              paintCell(cell, lit, hot);
+              if (lit) litTotal++;
+            });
+            row.rp = f / COLS;
+          } else {
+            var litInRow = 0;
+            row.cells.forEach(function (cell) {
+              var lit = e >= cell.threshold;
+              var hot = lit && cell.threshold > -0.5 && (e - cell.threshold) < 0.008 && e < 0.9995;
+              paintCell(cell, lit, hot);
+              if (lit) { litTotal++; litInRow++; }
+            });
+            row.rp = litInRow / COLS;
+            frontierCol = litInRow;
+          }
+          rowProgress[row.r] = row.rp;
+          var h = variant.hue(row.r, frontierCol).toFixed(1) + 'deg';
+          rowHue[row.r] = h;
+          row.glow.style.setProperty('--h', h);
+          row.glow.style.left = (row.rp * 100).toFixed(2) + '%';
+          row.glow.style.opacity = (row.rp > 0.0001 && row.rp < 0.9999) ? '1' : '0';
+        });
+        particles.forEach(function (p) {
+          var rp = rowProgress[p.row] || 0;
+          p.el.style.setProperty('--rp', rp.toFixed(4));
+          p.el.style.setProperty('--h', rowHue[p.row] || variant.hue(p.row, 0).toFixed(1) + 'deg');
+          p.el.style.visibility = (rp > 0.0001 && rp < 0.9999) ? 'visible' : 'hidden';
+        });
+        return litTotal;
+      }
+    };
+  }
+
+  var players = [];
+  var variantsEl = document.getElementById('variants');
+
+  VARIANTS.forEach(function (v) {
+    var section = document.createElement('section');
+    section.className = 'variant';
+    section.dataset.variant = v.id;
+    section.innerHTML =
+      '<div class="variant__top">' +
+        '<span class="letter">' + v.letter + '</span>' +
+        '<h2>' + v.title + '</h2>' +
+        '<span class="variant__tag">' + v.tag + '</span>' +
+      '</div>' +
+      '<p class="variant__note">' + v.note + '</p>' +
+      '<div class="stage">' + cardMarkup() + '</div>' +
+      '<div class="controls"><button class="btn btn--secondary" data-play="' + v.id + '" type="button">Play download</button></div>';
+    variantsEl.appendChild(section);
+
+    var card = section.querySelector('.rainbow-card');
+    var grid = createGrid(card, v);
+    var pctEl = card.querySelector('.t-pct');
+    var stateEl = card.querySelector('.t-state');
+    var bytesEl = card.querySelector('.t-bytes');
+    var metaEl = card.querySelector('.t-meta');
+    var gridEl = card.querySelector('.pixel-grid');
+    var raf = 0;
+    var size = DOWNLOAD.size;
+
+    card.querySelector('.t-file').textContent = DOWNLOAD.file;
+    card.querySelector('.t-sub').textContent = formatBytes(size) + ' · ' + DOWNLOAD.kind;
+    bytesEl.textContent = '0 B / ' + formatBytes(size);
+    metaEl.textContent = 'ready when you are';
+
+    function play() {
+      cancelAnimationFrame(raf);
+      card.dataset.status = 'active';
+      card.classList.remove('is-done');
+      void card.offsetWidth;
+      grid.begin();
+      stateEl.textContent = 'Receiving';
+      pctEl.textContent = '0%';
+      gridEl.setAttribute('aria-valuenow', '0');
+      bytesEl.textContent = '0 B / ' + formatBytes(size);
+      metaEl.textContent = 'preparing…';
+      var start = performance.now();
+      function frame(now) {
+        var t = Math.min(1, (now - start) / DURATION), e = easeInOut(t);
+        var lit = grid.update(e, now - start);
+        var pct = Math.round(e * 100);
+        pctEl.textContent = pct + '%';
+        gridEl.setAttribute('aria-valuenow', String(pct));
+        bytesEl.textContent = formatBytes(e * size) + ' / ' + formatBytes(size);
+        var speed = DOWNLOAD.speedBase * (0.84 + 0.2 * Math.sin(t * 12)) * 1024 * 1024;
+        var eta = e < 1 ? Math.max(1, Math.ceil((size - e * size) / speed)) + 's left' : '';
+        metaEl.textContent = t < 1
+          ? formatBytes(speed) + '/s · ' + eta
+          : '320/320 squares · ' + formatBytes(DOWNLOAD.speedBase * 1024 * 1024) + '/s avg';
+        if (t < 1) { raf = requestAnimationFrame(frame); return; }
+        card.dataset.status = 'complete';
+        card.classList.add('is-done');
+        grid.update(1, DURATION);
+        pctEl.textContent = '100%';
+        stateEl.textContent = 'Received';
+        bytesEl.textContent = formatBytes(size) + ' / ' + formatBytes(size);
+        gridEl.setAttribute('aria-valuenow', '100');
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    section.querySelector('[data-play]').addEventListener('click', play);
+    players.push({ play: play });
+  });
+
+  document.getElementById('playAll').addEventListener('click', function () {
+    players.forEach(function (p) { p.play(); });
+  });
+})();
+</script>
+</body>
+</html>

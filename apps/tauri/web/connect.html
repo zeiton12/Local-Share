@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121310" media="(prefers-color-scheme: dark)">
+  <title>LocalShare — Connect</title>
+  <link rel="stylesheet" href="/tokens.css?v=4">
+  <style>
+    html, body { min-height: 100%; }
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      background: var(--paper);
+    }
+    .connect {
+      width: min(100%, 420px);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-5);
+    }
+    .connect__brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .connect__brand svg {
+      width: 40px;
+      height: 24px;
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+    }
+    .connect__brand .brand-mark__to { fill: var(--accent); stroke: var(--accent); }
+    .connect__brand strong {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+    .connect__card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      padding: var(--sp-5);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .connect__card h1 {
+      font-family: var(--font-display);
+      font-size: var(--t-2xl);
+      font-weight: 500;
+      line-height: 1.05;
+      margin: 0;
+    }
+    .connect__card p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: var(--t-sm);
+      line-height: 1.55;
+    }
+    .connect__error {
+      color: var(--danger);
+      min-height: 1.25em;
+    }
+    .connect__hint { color: var(--ink-2); font-size: var(--t-xs); }
+    .connect__card .btn { min-height: 44px; }
+  </style>
+</head>
+<body>
+  <main class="connect">
+    <header class="connect__brand">
+      <svg viewBox="0 0 40 24" aria-hidden="true">
+        <circle cx="6" cy="12" r="3.5"/>
+        <path d="M9.5 12h21"/>
+        <circle class="brand-mark__to" cx="34" cy="12" r="3.5"/>
+      </svg>
+      <strong>LocalShare</strong>
+    </header>
+
+    <section class="connect__card">
+      <h1>Connect to your PC</h1>
+      <p>Enter the LocalShare address shown in the LocalShare app on your computer. Both devices need to be on the same Wi-Fi.</p>
+      <label class="field-label" for="serverInput">PC address</label>
+      <input id="serverInput" class="input" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="192.168.1.25:3000">
+      <button id="connectButton" class="btn btn--primary btn--wide" type="button">Connect</button>
+      <p id="connectError" class="connect__error" role="alert"></p>
+      <p class="connect__hint">On the PC, this looks like http://192.168.1.25:3000. If no port is given, 3000 is used.</p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const KEY = 'localshare-server-origin-v1';
+      const input = document.getElementById('serverInput');
+      const button = document.getElementById('connectButton');
+      const error = document.getElementById('connectError');
+
+      function normalize(value) {
+        let raw = String(value || '').trim();
+        if (!raw) throw new Error('Enter the PC address.');
+        if (!/^https?:\/\//i.test(raw)) raw = `http://${raw}`;
+        let url;
+        try { url = new URL(raw); } catch { throw new Error('That address is not valid.'); }
+        if (!url.hostname) throw new Error('Enter the PC address.');
+        if (!url.port) url.port = '3000';
+        if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Only HTTP and HTTPS addresses are supported.');
+        return `${url.protocol}//${url.host}`;
+      }
+
+      async function connect() {
+        error.textContent = '';
+        button.disabled = true;
+        button.textContent = 'Connecting…';
+        try {
+          const origin = normalize(input.value);
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 6000);
+          let res;
+          try {
+            res = await fetch(`${origin}/api/info`, { cache: 'no-store', signal: controller.signal });
+          } catch {
+            throw new Error('Could not reach that PC. Check the address and Wi-Fi.');
+          } finally {
+            clearTimeout(timer);
+          }
+          if (!res.ok) throw new Error(`That PC answered with ${res.status}, not LocalShare.`);
+          const info = await res.json();
+          if (!info || !info.noServerTransferStorage) throw new Error('That address is not responding as LocalShare.');
+          localStorage.setItem(KEY, origin);
+          location.replace('mobile.html');
+        } catch (e) {
+          error.textContent = e && e.message ? e.message : 'Could not connect.';
+          button.disabled = false;
+          button.textContent = 'Connect';
+        }
+      }
+
+      try {
+        const existing = localStorage.getItem(KEY);
+        if (existing) input.value = existing.replace(/^https?:\/\//i, '');
+      } catch {}
+      button.addEventListener('click', connect);
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') connect(); });
+    })();
+  </script>
+</body>
+</html>

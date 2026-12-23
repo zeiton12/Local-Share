@@ -1,0 +1,15 @@
+node_modules/
+.tls/
+.unslop-anything/
+*.log
+.DS_Store
+Thumbs.db
+
+# Generated native app artifacts
+apps/tauri/ui/
+apps/tauri/src-tauri/resources/
+apps/tauri/src-tauri/target/
+apps/tauri/src-tauri/gen/android/.kotlin/
+apps/tauri/src-tauri/gen/schemas/
+apps/tauri/src-tauri/gen/android/buildSrc/.gradle/
+apps/tauri/src-tauri/gen/android/buildSrc/build/

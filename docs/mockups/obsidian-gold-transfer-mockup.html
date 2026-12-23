@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalShare — Obsidian &amp; Gold transfer mockup</title>
+<style>
+  @font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('fonts/newsreader-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('fonts/plex-sans-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/plex-mono-400.woff2') format('woff2'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/plex-mono-500.woff2') format('woff2'); }
+
+  :root {
+    --bg: #070708;
+    --panel: #0d0d0f;
+    --ivory: #f1ebdc;
+    --muted: #9c9485;
+    --dim: #736c5f;
+    --gold: #d6b25e;
+    --gold-bright: #f0d489;
+    --gold-deep: #9a7a34;
+    --hairline: rgba(214, 178, 94, .2);
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+    --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --font-body: 'IBM Plex Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0; min-height: 100vh;
+    background: radial-gradient(1100px 520px at 50% -12%, #1b1710 0%, #0b0b0d 48%, #070708 100%) no-repeat, var(--bg);
+    color: var(--ivory); font-family: var(--font-body); font-size: 14px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid #e9c877; outline-offset: 2px; }
+  ::selection { background: rgba(214, 178, 94, .28); color: #fff8ea; }
+
+  .masthead { display: flex; align-items: center; gap: 12px; padding: 18px clamp(16px, 3vw, 40px); border-bottom: 1px solid var(--hairline); }
+  .brand-mark { width: 40px; height: 24px; fill: none; stroke: #e9dfc8; stroke-width: 1.8; stroke-linecap: round; flex: none; }
+  .brand-mark circle:last-child { fill: var(--gold); stroke: var(--gold); }
+  .brand-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; line-height: 1; color: var(--ivory); }
+  .masthead .tag { margin-left: auto; color: var(--muted); font-size: 12px; text-align: right; }
+
+  main { max-width: 1440px; margin: 0 auto; padding: 30px clamp(16px, 3vw, 40px) 64px; }
+  .intro { max-width: 900px; margin-bottom: 20px; }
+  .intro h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2rem, 3.4vw, 2.65rem); line-height: 1.05; letter-spacing: -.02em; margin: 0; color: var(--ivory); }
+  .intro h1 em { font-style: italic; color: var(--gold-bright); }
+  .intro p { margin: 12px 0 0; color: var(--muted); font-size: 16px; max-width: 82ch; }
+  .intro strong { color: #eed9a4; font-weight: 500; }
+
+  .toolbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+  .toolbar .hint { color: var(--dim); font-size: 12.5px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 15px; border: 1px solid transparent; border-radius: 10px; background: transparent; font-size: 13px; font-weight: 500; letter-spacing: .01em; transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), filter 140ms var(--ease-out), transform 140ms var(--ease-out); }
+  .btn:active { transform: translateY(1px); }
+  .btn--primary { background: linear-gradient(180deg, #efd38b, #c9a14b); color: #161208; border-color: rgba(255, 255, 255, .14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 8px 22px rgba(0, 0, 0, .4); }
+  .btn--primary:hover { filter: brightness(1.07); }
+  .btn--secondary { border-color: rgba(214, 178, 94, .34); background: rgba(214, 178, 94, .04); color: #ecdfc0; }
+  .btn--secondary:hover { background: rgba(214, 178, 94, .1); border-color: rgba(240, 212, 137, .55); }
+
+  .variants { display: grid; grid-template-columns: repeat(auto-fit, minmax(352px, 1fr)); gap: 24px; align-items: start; }
+  .variant { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .variant__top { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+  .letter { font-family: var(--font-mono); font-size: 11px; color: #c9b27a; border: 1px solid rgba(214, 178, 94, .32); border-radius: 6px; padding: 1px 6px; }
+  .variant__top h2 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.42rem; letter-spacing: -.01em; color: var(--ivory); }
+  .variant__tag { font-size: 11px; font-weight: 500; border: 1px solid rgba(214, 178, 94, .26); border-radius: 999px; padding: 1px 9px; color: #c1aa72; }
+  .variant__note { margin: 0; color: #9b9384; font-size: 13px; min-height: 96px; }
+  .stage { display: grid; place-items: center; padding: 22px 14px; background: radial-gradient(120% 100% at 50% 0%, #13120f 0%, #0b0b0d 72%); border: 1px solid rgba(214, 178, 94, .12); border-radius: 18px; min-height: 314px; overflow: hidden; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* ============================================================
+     Obsidian & Gold card
+     ============================================================ */
+  .og-card {
+    position: relative; width: min(100%, 410px); padding: 18px 18px 14px; border-radius: 22px;
+    border: 1px solid rgba(214, 178, 94, .3);
+    background: linear-gradient(155deg, #141416 0%, #0b0b0d 48%, #0e0d0a 100%);
+    color: var(--ivory);
+    box-shadow: 0 26px 64px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 255, 255, .05);
+    display: flex; flex-direction: column; gap: 12px; overflow: hidden; isolation: isolate;
+    transition: border-color 320ms var(--ease-out), box-shadow 320ms var(--ease-out);
+  }
+  .og-card::before {
+    content: ""; position: absolute; z-index: -1; inset: 0;
+    background:
+      radial-gradient(ellipse 62% 44% at 20% 0%, rgba(214, 178, 94, .15), transparent 65%),
+      radial-gradient(ellipse 55% 42% at 88% 6%, rgba(240, 212, 137, .07), transparent 60%);
+    opacity: .6; transition: opacity 420ms var(--ease-out); pointer-events: none;
+  }
+  .og-card[data-status="active"]::before { opacity: 1; }
+  .og-card[data-status="complete"] {
+    border-color: rgba(240, 212, 137, .55);
+    box-shadow: 0 26px 64px rgba(0, 0, 0, .58), 0 0 48px rgba(214, 178, 94, .16), inset 0 1px 0 rgba(255, 255, 255, .07);
+  }
+  .og-head { display: flex; align-items: center; gap: 12px; }
+  .og-thumb { position: relative; width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 12px; background: rgba(214, 178, 94, .08); border: 1px solid rgba(214, 178, 94, .24); color: var(--gold-bright); }
+  .og-thumb > svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+  .og-thumb .done-badge { position: absolute; inset: -1px; display: grid; place-items: center; border-radius: 12px; background: rgba(214, 178, 94, .2); border: 1px solid rgba(240, 212, 137, .6); color: #fff1c9; opacity: 0; transform: scale(.6); }
+  .og-thumb .done-badge svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .og-title { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+  .og-title strong { font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--ivory); overflow-wrap: anywhere; }
+  .og-title span { font-size: 12px; color: #9c9484; }
+  .og-right { flex: none; display: flex; flex-direction: column; align-items: flex-end; line-height: 1; gap: 4px; }
+  .og-pct { font-family: var(--font-mono); font-size: 32px; font-weight: 500; letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: #efd58d; }
+  .og-state { font-size: 11px; color: rgba(214, 178, 94, .62); }
+  .og-card[data-status="complete"] .og-pct { color: #f7e2a8; text-shadow: 0 0 18px rgba(240, 212, 137, .32); }
+  .og-card[data-status="complete"] .og-state { color: rgba(240, 212, 137, .85); }
+  .og-foot { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 11.5px; color: rgba(230, 218, 192, .62); }
+  .og-foot span:last-child { color: rgba(230, 218, 192, .42); text-align: right; }
+  .og-card[data-status="complete"] .og-foot span:last-child { color: rgba(240, 212, 137, .8); }
+
+  /* ---------------- 8 × 40 pixel wall ---------------- */
+  .grid-field { position: relative; padding: 6px 0 4px; }
+  .grid-glow-layer { position: absolute; left: 0; right: 0; top: 6px; bottom: 4px; z-index: 0; overflow: hidden; pointer-events: none; border-radius: 4px; }
+  .row-glow { position: absolute; width: 30%; height: 26%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(214, 178, 94, .4), transparent 70%); opacity: 0; pointer-events: none; }
+  .pixel-grid { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 3px; width: 100%; }
+  .pixel-row { display: grid; grid-template-columns: repeat(40, minmax(0, 1fr)); gap: 3px; }
+  .pixel-row .cell {
+    aspect-ratio: 1 / 1; border-radius: 1.5px;
+    background: rgba(244, 230, 200, .065);
+    transform: scale(.82);
+    transition: background-color 110ms linear, transform 130ms var(--ease-out), box-shadow 120ms linear;
+    will-change: transform, background-color;
+  }
+  .og-card[data-tone="gold"] .pixel-row .cell.lit { background: #d6b25e; box-shadow: 0 0 3px rgba(214, 178, 94, .55); }
+  .og-card[data-tone="gold"] .pixel-row .cell.lit.hot { background: #fff2c8; box-shadow: 0 0 6px rgba(255, 231, 170, .95); }
+  .og-card[data-tone="gold"] .pixel-row .cell.lit { transform: scale(1); }
+  .og-card[data-tone="rainbow"] .pixel-row .cell.lit { background: hsl(var(--h, 210deg) 88% 62%); transform: scale(1); box-shadow: 0 0 3px hsl(var(--h, 210deg) 92% 60% / .55); }
+  .og-card[data-tone="rainbow"] .pixel-row .cell.lit.hot { background: hsl(var(--h, 210deg) 100% 88%); box-shadow: 0 0 6px hsl(var(--h, 210deg) 100% 80% / .95); }
+  .og-card[data-tone="liquid"] .pixel-row .cell.lit { background: hsl(var(--h, 42deg) 68% var(--l, 56%)); transform: scale(1); box-shadow: 0 0 3px hsl(var(--h, 42deg) 72% 55% / .55); }
+  .og-card[data-tone="liquid"] .pixel-row .cell.lit.hot { background: hsl(var(--h, 42deg) 90% 86%); box-shadow: 0 0 6px hsl(var(--h, 42deg) 90% 75% / .95); }
+
+  .grid-particles { position: absolute; left: 0; right: 0; top: 6px; bottom: 4px; z-index: 2; pointer-events: none; overflow: visible; }
+  .grid-particles span {
+    position: absolute;
+    left: calc(var(--rp, 0) * 100% + var(--px, 0px));
+    top: calc(var(--rowTop, 50%) + var(--py, 0px));
+    width: var(--sz, 3px); height: var(--sz, 3px);
+    margin: calc(var(--sz, 3px) / -2);
+    border-radius: 1px;
+    background: #f2d892;
+    box-shadow: 0 0 6px rgba(240, 212, 137, .8);
+    opacity: 0; visibility: hidden; pointer-events: none;
+  }
+  .og-card[data-tone="rainbow"] .grid-particles span,
+  .og-card[data-tone="liquid"] .grid-particles span { background: hsl(var(--h, 42deg) 88% 72%); box-shadow: 0 0 6px hsl(var(--h, 42deg) 90% 65% / .85); }
+  .og-card[data-status="active"] .grid-particles span { animation: pixel-spark var(--dur, 900ms) linear var(--delay, 0ms) infinite; }
+  @keyframes pixel-spark {
+    0% { opacity: 0; transform: translate(0, 0) scale(.55) rotate(0deg); }
+    18% { opacity: .95; }
+    100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -22px)) scale(.25) rotate(var(--rot, 70deg)); }
+  }
+
+  .og-card[data-tone="rainbow"] .row-glow { background: radial-gradient(ellipse, hsl(var(--h, 210deg) 85% 60% / .4), transparent 70%); }
+  .og-card[data-tone="liquid"] .row-glow { background: radial-gradient(ellipse, hsl(var(--h, 42deg) 84% 60% / .42), transparent 70%); }
+
+  .og-card[data-tone="rainbow"][data-status="active"] .og-live,
+  .og-card[data-tone="rainbow"][data-status="complete"] .og-live { animation: live-hue 8s linear infinite; }
+  @keyframes live-hue {
+    from { filter: hue-rotate(0deg) saturate(1.04); }
+    to { filter: hue-rotate(360deg) saturate(1.04); }
+  }
+
+  .og-card.is-done .og-thumb .done-badge { animation: badge-pop 420ms var(--ease-out) both; animation-delay: 160ms; }
+  @keyframes badge-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+
+  /* completion burst — gold / champagne sparks */
+  .og-burst { position: absolute; right: 0; top: 50%; width: 0; height: 0; z-index: 3; pointer-events: none; }
+  .og-burst span { position: absolute; width: 4px; height: 4px; margin: -2px; border-radius: 50%; background: hsl(var(--h, 46deg) 78% 72%); opacity: 0; box-shadow: 0 0 8px hsl(var(--h, 46deg) 85% 60% / .85); }
+  .og-burst span:nth-child(1) { --bx: -38px; --by: -30px; --i: 0; --h: 38deg; }
+  .og-burst span:nth-child(2) { --bx: -18px; --by: -44px; --i: 1; --h: 46deg; width: 3px; height: 3px; }
+  .og-burst span:nth-child(3) { --bx: 2px; --by: -38px; --i: 2; --h: 50deg; }
+  .og-burst span:nth-child(4) { --bx: 20px; --by: -28px; --i: 3; --h: 42deg; width: 3px; height: 3px; }
+  .og-burst span:nth-child(5) { --bx: 30px; --by: -8px; --i: 4; --h: 36deg; }
+  .og-burst span:nth-child(6) { --bx: -46px; --by: -10px; --i: 5; --h: 48deg; width: 3px; height: 3px; }
+  .og-burst span:nth-child(7) { --bx: 6px; --by: 26px; --i: 6; --h: 52deg; width: 3px; height: 3px; }
+  .og-burst span:nth-child(8) { --bx: -24px; --by: 22px; --i: 7; --h: 44deg; }
+  .og-burst span:nth-child(9) { --bx: 22px; --by: 18px; --i: 8; --h: 38deg; width: 3px; height: 3px; }
+  .og-burst span:nth-child(10) { --bx: -60px; --by: 8px; --i: 9; --h: 50deg; width: 3px; height: 3px; }
+  .og-burst span:nth-child(11) { --bx: -10px; --by: 34px; --i: 10; --h: 46deg; width: 5px; height: 5px; }
+  .og-burst span:nth-child(12) { --bx: 14px; --by: -50px; --i: 11; --h: 40deg; width: 2px; height: 2px; }
+  .og-card.is-done .og-burst span { animation: og-burst 660ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 16ms); }
+  @keyframes og-burst { 0% { opacity: 0; transform: translate(0, 0) scale(1); } 18% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--bx), var(--by)) scale(.4); } }
+
+  .footnote { margin-top: 34px; color: var(--dim); font-size: 12px; max-width: 100ch; }
+  .footnote code { font-family: var(--font-mono); font-size: 11px; background: rgba(255, 255, 255, .05); padding: 1px 4px; border-radius: 4px; color: #b9ad95; }
+
+  @media (max-width: 780px) {
+    .masthead .tag { display: none; }
+    .variants { max-width: 460px; margin: 0 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .og-card[data-tone="rainbow"][data-status="active"] .og-live,
+    .og-card[data-tone="rainbow"][data-status="complete"] .og-live { animation: none; }
+    .og-card[data-status="active"] .grid-particles span { animation: none; }
+    .og-card.is-done .og-burst span { animation-duration: .01ms; }
+  }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <svg class="brand-mark" viewBox="0 0 40 24" aria-hidden="true"><circle cx="6" cy="12" r="3.5"/><path d="M9.5 12h21"/><circle cx="34" cy="12" r="3.5"/></svg>
+    <strong class="brand-name">LocalShare</strong>
+    <span class="tag">Night Glow × Pixel Wall · Obsidian &amp; Gold transfer mockup · mockup only</span>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Obsidian, <em>gold</em>, and a live wall.</h1>
+      <p><strong>Night Glow × Pixel Wall</strong> rebuilt in professional darkness and gold: obsidian glass, champagne hairlines and type, a gold 8 × 40 wall, a white-gold frontier glow, and gold sparks when it lands. Uploads use the gold wall. For <strong>downloads</strong>, two choices: keep the <strong>live rainbow</strong> inside the gold chrome, or go <strong>Liquid Gold</strong> — a flowing warm-gold sheen with no spectrum colors. Press <strong>Play all three</strong> to compare.</p>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn--primary" id="playAll" type="button">Play all three</button>
+      <span class="hint">Same approved fill rule: staggered fast/slow opening → fresh random speeds → 320/320 at 100%.</span>
+    </div>
+
+    <div class="variants" id="variants"></div>
+
+    <p class="footnote">Mockup: <code>E:\Opencode directory\localshare-mockup\obsidian-gold.html</code> · archived at <code>D:\LocalShare\docs\mockups\obsidian-gold-transfer-mockup.html</code>. Upload (sending) stays gold; download (receiving) picks 02 Spectrum Drift or 03 Liquid Gold. Nothing here is wired into LocalShare yet.</p>
+  </main>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DURATION = reduce ? 500 : 4200;
+  var OPENING_MS = Math.round(DURATION * 0.16);
+  var COLS = 40, ROWS = 8;
+  var DOWNLOAD = { file: 'trip-video-final.mp4', size: 1.24 * 1024 * 1024 * 1024, kind: '4K video', speedBase: 92.4 };
+  var BURST = '<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>';
+
+  function formatBytes(n) {
+    n = Number(n || 0);
+    if (n < 1024) return n + ' B';
+    var u = ['KB', 'MB', 'GB', 'TB'], i = -1;
+    do { n /= 1024; i++; } while (n >= 1024 && i < u.length - 1);
+    return (n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(1) : n.toFixed(2)) + ' ' + u[i];
+  }
+  function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function rnd(seed) { var x = Math.sin(seed * 12.9898) * 43758.5453; return x - Math.floor(x); }
+
+  // Liquid Gold: hues stay inside amber → champagne → pale gold (roughly 33°–53°),
+  // with a slow diagonal sheen rolling through the lit squares.
+  function liquidAt(row, col, elapsedMs) {
+    var t = elapsedMs / 1000;
+    var w1 = Math.sin(col * 0.42 + row * 0.85 - t * 2.4);
+    var w2 = Math.sin(col * 0.18 - row * 0.6 + t * 1.3);
+    return {
+      h: (43 + w1 * 5 + w2 * 2.5).toFixed(1) + 'deg',
+      l: (56 + w2 * 8 + w1 * 4).toFixed(1) + '%'
+    };
+  }
+
+  var CARDS = [
+    {
+      id: 'upload', letter: '01', title: 'Upload · Obsidian & Gold',
+      tag: 'sending · gold wall',
+      note: 'The base Night Glow card in darkness and gold: obsidian glass, champagne hairlines and type, a gold 8 × 40 wall with a white-gold frontier, gold micro-sparks, and gold sparks on landing. Uploads use this gold glow.',
+      tone: 'gold', dir: 'out', statusActive: 'Sending', statusDone: 'Delivered'
+    },
+    {
+      id: 'rainbow', letter: '02', title: 'Download · Spectrum Drift',
+      tag: 'receiving · rainbow',
+      note: 'Keeps the live rainbow from the last round on downloads: a full spectrum drifts sideways through the lit squares, while the card frame, typography, check badge and landing sparks stay gold. Recommended — keeps upload and download clearly different.',
+      tone: 'rainbow', dir: 'in', statusActive: 'Receiving', statusDone: 'Received'
+    },
+    {
+      id: 'liquid', letter: '03', title: 'Download · Liquid Gold',
+      tag: 'receiving · liquid gold',
+      note: 'For a download that lives entirely inside the darkness-and-gold world: a slow liquid sheen of amber, champagne and pale gold rolls diagonally through the lit squares as they fill — no spectrum colors at all.',
+      tone: 'liquid', dir: 'in', statusActive: 'Receiving', statusDone: 'Received'
+    }
+  ];
+
+  function cardMarkup(c) {
+    var live = c.tone === 'rainbow' ? ' og-live' : '';
+    return '' +
+      '<article class="og-card transfer-card" data-tone="' + c.tone + '" data-status="ready" data-dir="' + c.dir + '">' +
+        '<header class="og-head">' +
+          '<div class="og-thumb">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>' +
+            '<span class="done-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 7"/></svg></span>' +
+          '</div>' +
+          '<div class="og-title"><strong class="t-file"></strong><span class="t-sub"></span></div>' +
+          '<div class="og-right"><span class="og-pct t-pct">0%</span><span class="og-state t-state">Ready</span></div>' +
+        '</header>' +
+        '<div class="grid-field">' +
+          '<div class="grid-glow-layer' + live + '" aria-hidden="true"></div>' +
+          '<div class="pixel-grid' + live + '" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Transfer progress"></div>' +
+          '<div class="grid-particles' + live + '" aria-hidden="true"></div>' +
+          '<div class="og-burst" aria-hidden="true">' + BURST + '</div>' +
+        '</div>' +
+        '<footer class="og-foot"><span class="t-bytes"></span><span class="t-meta"></span></footer>' +
+      '</article>';
+  }
+
+  // Approved 8 × 40 wall fill: staggered fast/slow opening → last first-column
+  // square closes it → fresh independent random speeds, landing ~78%–100%.
+  function createGrid(card, tone) {
+    var variant = { hue: function (r, c) { return (c / COLS) * 360; } };
+    var gridEl = card.querySelector('.pixel-grid');
+    var glowLayer = card.querySelector('.grid-glow-layer');
+    var particlesEl = card.querySelector('.grid-particles');
+    var rows = [];
+    for (var r = 0; r < ROWS; r++) {
+      var rowEl = document.createElement('div');
+      rowEl.className = 'pixel-row';
+      gridEl.appendChild(rowEl);
+      var cells = [];
+      for (var c = 0; c < COLS; c++) {
+        var span = document.createElement('span');
+        span.className = 'cell';
+        span.style.setProperty('--col', c);
+        if (tone === 'rainbow') span.style.setProperty('--h', variant.hue(r, c).toFixed(1) + 'deg');
+        rowEl.appendChild(span);
+        cells.push({ el: span, col: c, threshold: 0, lit: false, hot: false });
+      }
+      var glow = document.createElement('div');
+      glow.className = 'row-glow';
+      glow.style.top = ((r + 0.5) / ROWS * 100) + '%';
+      glowLayer.appendChild(glow);
+      rows.push({ r: r, cells: cells, glow: glow, tag: 'slow', spawnAt: 0, openTarget: 1, frontier: 0, rp: 0 });
+    }
+    var particles = [];
+    for (var i = 0; i < 38; i++) {
+      var p = document.createElement('span');
+      var prow = Math.floor(rnd(i * 3.37 + 1.9) * ROWS);
+      var ang = rnd(i * 2.3 + 0.7) * Math.PI * 2;
+      var dist = 9 + rnd(i * 5.1 + 2.2) * 22;
+      p.style.setProperty('--rowTop', (((prow + 0.5) / ROWS) * 100).toFixed(2) + '%');
+      p.style.setProperty('--px', (rnd(i * 1.7 + 1.1) * 18 - 9).toFixed(1) + 'px');
+      p.style.setProperty('--py', (rnd(i * 4.3 + 0.4) * 24 - 12).toFixed(1) + 'px');
+      p.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+      p.style.setProperty('--dy', (-Math.abs(Math.sin(ang)) * dist * 1.15 - 8).toFixed(1) + 'px');
+      p.style.setProperty('--rot', Math.round(rnd(i) * 140 - 70) + 'deg');
+      p.style.setProperty('--sz', (2 + rnd(i * 3.1) * 2.6).toFixed(1) + 'px');
+      p.style.setProperty('--delay', Math.round(rnd(i * 6.7) * 900) + 'ms');
+      p.style.setProperty('--dur', Math.round(620 + rnd(i * 8.9) * 640) + 'ms');
+      p.style.setProperty('--rp', '0');
+      particlesEl.appendChild(p);
+      particles.push({ el: p, row: prow });
+    }
+    var openingEnd = OPENING_MS;
+    var opening = true;
+    var postReady = false;
+
+    function frontierAt(row, elapsed) {
+      if (elapsed < row.spawnAt) return 0;
+      var denom = openingEnd - row.spawnAt;
+      if (denom <= 0.001) return 1;
+      var k = Math.min(1, (Math.min(elapsed, openingEnd) - row.spawnAt) / denom);
+      return 1 + k * (row.openTarget - 1);
+    }
+    function paintCell(cell, lit, hot) {
+      if (lit !== cell.lit) { cell.lit = lit; cell.el.classList.toggle('lit', lit); }
+      if (hot !== cell.hot) { cell.hot = hot; cell.el.classList.toggle('hot', hot); }
+    }
+    function colorLiquid(row, cell, elapsed) {
+      if (tone !== 'liquid') return;
+      var lc = liquidAt(row.r, cell.col, elapsed);
+      cell.el.style.setProperty('--h', lc.h);
+      cell.el.style.setProperty('--l', lc.l);
+    }
+    function closeOpening(e) {
+      opening = false;
+      postReady = true;
+      rows.forEach(function (row) {
+        row.frontier = frontierAt(row, openingEnd);
+        var F = row.frontier;
+        var endP = 0.78 + Math.random() * 0.22;
+        if (endP <= e + 0.08) endP = Math.min(1, e + 0.12 + Math.random() * 0.08);
+        var spanCols = COLS - F;
+        var prevT = e - 1e-6;
+        for (var c = 0; c < COLS; c++) {
+          if (c + 1 <= F + 1e-6) { row.cells[c].threshold = -1; continue; }
+          var base = e + ((c + 1 - F) / spanCols) * (endP - e);
+          var spacing = (endP - e) / spanCols;
+          var t = base + (Math.random() - 0.5) * spacing * 0.3;
+          t = Math.max(prevT + spacing * 0.05, Math.min(endP, t));
+          row.cells[c].threshold = t;
+          prevT = t;
+        }
+      });
+    }
+
+    return {
+      begin: function () {
+        var fast = [];
+        rows.forEach(function (row) { if (Math.random() < 0.5) fast.push(row.r); });
+        while (fast.length < 2) {
+          var cand = Math.floor(Math.random() * ROWS);
+          if (fast.indexOf(cand) === -1) fast.push(cand);
+        }
+        while (fast.length > 6) fast.splice(Math.floor(Math.random() * fast.length), 1);
+        var lastSlow = -1, lastSlowAt = -1;
+        rows.forEach(function (row) {
+          var isFast = fast.indexOf(row.r) !== -1;
+          row.tag = isFast ? 'fast' : 'slow';
+          row.spawnAt = isFast
+            ? (0.02 + Math.random() * 0.54) * OPENING_MS
+            : (0.44 + Math.random() * 0.50) * OPENING_MS;
+          row.openTarget = isFast ? 4 + Math.random() * 2 : 1.15 + Math.random() * 0.85;
+          if (!isFast && row.spawnAt > lastSlowAt) { lastSlowAt = row.spawnAt; lastSlow = row.r; }
+          row.frontier = 0; row.rp = 0;
+          row.glow.style.opacity = '0';
+          row.glow.style.left = '0%';
+          row.cells.forEach(function (cell) {
+            cell.threshold = 0;
+            if (cell.lit) { cell.lit = false; cell.el.classList.remove('lit'); }
+            if (cell.hot) { cell.hot = false; cell.el.classList.remove('hot'); }
+          });
+        });
+        if (lastSlow !== -1) rows[lastSlow].spawnAt = (0.95 + Math.random() * 0.04) * OPENING_MS;
+        openingEnd = 0;
+        rows.forEach(function (row) { if (row.spawnAt > openingEnd) openingEnd = row.spawnAt; });
+        opening = true; postReady = false;
+        particles.forEach(function (p) { p.el.style.visibility = 'hidden'; p.el.style.setProperty('--rp', '0'); });
+      },
+      update: function (e, elapsed) {
+        if (typeof elapsed !== 'number') elapsed = e >= 1 ? DURATION : 0;
+        if (opening && elapsed >= openingEnd) closeOpening(e);
+        var litTotal = 0;
+        var rowProgress = [];
+        var rowHue = [];
+        rows.forEach(function (row) {
+          var frontierCol = 0;
+          if (opening) {
+            var f = frontierAt(row, elapsed);
+            row.frontier = f;
+            frontierCol = f;
+            row.cells.forEach(function (cell) {
+              var lit = f > 0 && (cell.col + 1) <= f + 1e-9;
+              var hot = lit && elapsed < openingEnd && (f - (cell.col + 1)) < 0.9;
+              paintCell(cell, lit, hot);
+              if (lit) { litTotal++; colorLiquid(row, cell, elapsed); }
+            });
+            row.rp = f / COLS;
+          } else {
+            var litInRow = 0;
+            row.cells.forEach(function (cell) {
+              var lit = e >= cell.threshold;
+              var hot = lit && cell.threshold > -0.5 && (e - cell.threshold) < 0.008 && e < 0.9995;
+              paintCell(cell, lit, hot);
+              if (lit) { litTotal++; litInRow++; colorLiquid(row, cell, elapsed); }
+            });
+            row.rp = litInRow / COLS;
+            frontierCol = litInRow;
+          }
+          rowProgress[row.r] = row.rp;
+          if (tone === 'rainbow') {
+            var rh = ((frontierCol / COLS) * 360).toFixed(1) + 'deg';
+            rowHue[row.r] = rh;
+            row.glow.style.setProperty('--h', rh);
+          } else if (tone === 'liquid') {
+            var lh = liquidAt(row.r, frontierCol, elapsed).h;
+            rowHue[row.r] = lh;
+            row.glow.style.setProperty('--h', lh);
+          }
+          row.glow.style.left = (row.rp * 100).toFixed(2) + '%';
+          row.glow.style.opacity = (row.rp > 0.0001 && row.rp < 0.9999) ? '1' : '0';
+        });
+        particles.forEach(function (p) {
+          var rp = rowProgress[p.row] || 0;
+          p.el.style.setProperty('--rp', rp.toFixed(4));
+          if (tone === 'rainbow' || tone === 'liquid') p.el.style.setProperty('--h', rowHue[p.row] || '42deg');
+          p.el.style.visibility = (rp > 0.0001 && rp < 0.9999) ? 'visible' : 'hidden';
+        });
+        return litTotal;
+      },
+      refresh: function (elapsed) {
+        if (tone !== 'liquid') return;
+        rows.forEach(function (row) {
+          row.cells.forEach(function (cell) {
+            if (cell.lit) colorLiquid(row, cell, elapsed);
+          });
+        });
+      }
+    };
+  }
+
+  var players = [];
+  var variantsEl = document.getElementById('variants');
+  var size = DOWNLOAD.size;
+
+  CARDS.forEach(function (c) {
+    var section = document.createElement('section');
+    section.className = 'variant';
+    section.dataset.variant = c.id;
+    section.innerHTML =
+      '<div class="variant__top">' +
+        '<span class="letter">' + c.letter + '</span>' +
+        '<h2>' + c.title + '</h2>' +
+        '<span class="variant__tag">' + c.tag + '</span>' +
+      '</div>' +
+      '<p class="variant__note">' + c.note + '</p>' +
+      '<div class="stage">' + cardMarkup(c) + '</div>' +
+      '<div class="controls"><button class="btn btn--secondary" data-play="' + c.id + '" type="button">Play ' + (c.dir === 'out' ? 'upload' : 'download') + '</button></div>';
+    variantsEl.appendChild(section);
+
+    var card = section.querySelector('.og-card');
+    var grid = createGrid(card, c.tone);
+    var pctEl = card.querySelector('.t-pct');
+    var stateEl = card.querySelector('.t-state');
+    var bytesEl = card.querySelector('.t-bytes');
+    var metaEl = card.querySelector('.t-meta');
+    var gridEl = card.querySelector('.pixel-grid');
+    var raf = 0;
+    var liveRaf = 0;
+
+    card.querySelector('.t-file').textContent = DOWNLOAD.file;
+    card.querySelector('.t-sub').textContent = formatBytes(size) + ' · ' + DOWNLOAD.kind;
+    bytesEl.textContent = '0 B / ' + formatBytes(size);
+    metaEl.textContent = 'ready when you are';
+
+    function play() {
+      cancelAnimationFrame(raf);
+      cancelAnimationFrame(liveRaf);
+      card.dataset.status = 'active';
+      card.classList.remove('is-done');
+      void card.offsetWidth;
+      grid.begin();
+      stateEl.textContent = c.statusActive;
+      pctEl.textContent = '0%';
+      gridEl.setAttribute('aria-valuenow', '0');
+      bytesEl.textContent = '0 B / ' + formatBytes(size);
+      metaEl.textContent = 'preparing…';
+      var start = performance.now();
+      function frame(now) {
+        var t = Math.min(1, (now - start) / DURATION), e = easeInOut(t);
+        var lit = grid.update(e, now - start);
+        var pct = Math.round(e * 100);
+        pctEl.textContent = pct + '%';
+        gridEl.setAttribute('aria-valuenow', String(pct));
+        bytesEl.textContent = formatBytes(e * size) + ' / ' + formatBytes(size);
+        var speed = DOWNLOAD.speedBase * (0.84 + 0.2 * Math.sin(t * 12)) * 1024 * 1024;
+        var eta = e < 1 ? Math.max(1, Math.ceil((size - e * size) / speed)) + 's left' : '';
+        metaEl.textContent = t < 1
+          ? formatBytes(speed) + '/s · ' + eta
+          : '320/320 squares · ' + formatBytes(DOWNLOAD.speedBase * 1024 * 1024) + '/s avg';
+        if (t < 1) { raf = requestAnimationFrame(frame); return; }
+        card.dataset.status = 'complete';
+        card.classList.add('is-done');
+        grid.update(1, DURATION);
+        pctEl.textContent = '100%';
+        stateEl.textContent = c.statusDone;
+        bytesEl.textContent = formatBytes(size) + ' / ' + formatBytes(size);
+        gridEl.setAttribute('aria-valuenow', '100');
+        // Liquid Gold keeps its sheen flowing after landing.
+        if (c.tone === 'liquid') {
+          (function keepLive() {
+            grid.refresh(performance.now() - start);
+            liveRaf = requestAnimationFrame(keepLive);
+          })();
+        }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    section.querySelector('[data-play]').addEventListener('click', play);
+    players.push({ play: play });
+  });
+
+  document.getElementById('playAll').addEventListener('click', function () {
+    players.forEach(function (p) { p.play(); });
+  });
+})();
+</script>
+</body>
+</html>

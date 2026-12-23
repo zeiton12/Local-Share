@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121310" media="(prefers-color-scheme: dark)">
+  <title>LocalShare — Send</title>
+  <link rel="stylesheet" href="/tokens.css?v=4">
+  <link rel="stylesheet" href="/transfer-ui.css?v=6">
+  <link rel="stylesheet" href="/mobile.css?v=5">
+</head>
+<body>
+  <div class="phone-app">
+    <header class="app-head">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 24" aria-hidden="true">
+          <circle cx="6" cy="12" r="3.5"/>
+          <path d="M9.5 12h21"/>
+          <circle class="brand-mark__to" cx="34" cy="12" r="3.5"/>
+        </svg>
+        <div class="brand-text">
+          <strong class="brand-name">LocalShare</strong>
+          <span class="brand-status" id="mobileStatus">Connecting…</span>
+        </div>
+      </div>
+      <button id="mobileSettings" class="icon-btn" type="button" aria-label="Device settings" title="Device settings">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h10M18 7h2M4 17h2M10 17h10"/>
+          <circle cx="16" cy="7" r="2"/>
+          <circle cx="8" cy="17" r="2"/>
+        </svg>
+      </button>
+    </header>
+
+    <main>
+      <section class="screen active" data-screen="transfer" aria-label="Send a file">
+        <div class="page-intro">
+          <h1>Send a file</h1>
+          <p>Pick a device on this Wi-Fi. The file goes straight there, not through the cloud.</p>
+        </div>
+
+        <section class="block" aria-labelledby="devicesHeading">
+          <div class="block-head">
+            <h2 id="devicesHeading">Devices on this Wi-Fi</h2>
+            <span class="count" id="mobileOnlineCount">0 online</span>
+          </div>
+          <div id="mobileDevices" class="device-list"></div>
+        </section>
+
+        <section class="block send-block" aria-label="Choose a file and send">
+          <button id="mobilePick" class="file-pick" type="button">
+            <svg class="icon file-pick__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 16V5M7 10l5-5 5 5M5 19h14"/>
+            </svg>
+            <span class="file-pick__text">
+              <b>Choose files</b>
+              <small id="mobileFileLabel">Any files from this phone</small>
+            </span>
+          </button>
+          <input id="mobileFile" type="file" hidden multiple>
+          <div id="mobileSelectedFiles" class="selected-files" hidden></div>
+          <button id="mobileSend" class="btn btn--primary btn--wide" type="button" disabled>Send file</button>
+        </section>
+
+        <section id="httpsHelp" class="block helper" hidden>
+          <p class="helper__title">Remove the insecure-download warning</p>
+          <p>Android Chrome warns when a file downloads over plain HTTP. Install the LocalShare certificate once on this phone, then open the HTTPS address.</p>
+          <button id="installCaButton" class="btn btn--secondary" type="button">Download certificate</button>
+          <a id="httpsOpenLink" class="btn btn--secondary" href="#" hidden>Open HTTPS address</a>
+          <p id="httpsHelpNote" class="helper__hint"></p>
+        </section>
+
+        <section class="block" aria-labelledby="incomingHeading">
+          <div class="block-head">
+            <h2 id="incomingHeading">Incoming</h2>
+            <label class="switch">
+              <input id="mobileAuto" type="checkbox">
+              <span class="switch__track" aria-hidden="true"></span>
+              <span class="switch__label">Auto-accept</span>
+            </label>
+          </div>
+          <div id="mobileIncoming" class="incoming-list">
+            <div class="empty-mobile">No incoming files.</div>
+          </div>
+
+          <div id="autoDownloadHelp" class="helper" hidden>
+            <p class="helper__title">Save without the prompt</p>
+            <p>Chrome asks once before a site may save several files. To let incoming files save by themselves: open the site controls next to the address (lock or tune icon) → Permissions → Automatic downloads → Allow.</p>
+            <button id="downloadTestButton" class="btn btn--secondary" type="button">Try automatic download</button>
+            <p class="helper__hint">If Chrome shows a prompt, choose Allow. If it does not, use the steps above once.</p>
+          </div>
+          <p id="autoDownloadNote" class="helper helper--note" hidden>Your browser controls download prompts; files may need a tap to save.</p>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="explore" aria-label="Explore host files">
+        <div class="page-intro explore-intro">
+          <div>
+            <h1 id="exploreTitle">Host PC files</h1>
+            <p id="exploreSub">Browse the drives of the computer running LocalShare.</p>
+          </div>
+          <button id="explorerLock" class="icon-btn" type="button" aria-label="Lock host explorer" title="Lock host explorer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="9" rx="2"/>
+              <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="unlockPanel" class="unlock-card">
+          <div class="lock-mark" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <rect x="5" y="11" width="14" height="9" rx="2"/>
+              <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+            </svg>
+          </div>
+          <h2>Enter the Explorer Key</h2>
+          <p>Find the key printed in the LocalShare terminal on the host PC. Unlocking lets you browse and download its files for up to 12 hours.</p>
+          <label class="field-label" for="explorerKey">Explorer Key</label>
+          <input id="explorerKey" class="input key-input" inputmode="numeric" autocomplete="off" maxlength="32" placeholder="Six-digit key">
+          <button id="unlockButton" class="btn btn--primary btn--wide" type="button">Unlock PC files</button>
+          <small id="unlockError" class="form-error" role="alert"></small>
+        </div>
+
+        <div id="explorerPanel" class="hidden">
+          <div id="breadcrumbs" class="breadcrumbs"></div>
+          <div id="fileList" class="file-list"></div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="activity" aria-label="Transfers">
+        <div class="page-intro">
+          <h1>Transfers</h1>
+          <p>Files sent and received on this Wi-Fi.</p>
+        </div>
+        <div id="mobileActivity" class="transfer-list"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Main">
+      <button class="tab active" data-nav="transfer" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        <span>Send</span>
+      </button>
+      <button class="tab" data-nav="explore" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Explore</span>
+      </button>
+      <button class="tab" data-nav="activity" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M15 5l3 3-3 3M20 16H6M9 13l-3 3 3 3"/></svg>
+        <span>Transfers</span>
+      </button>
+    </nav>
+  </div>
+
+  <dialog id="settingsDialog" class="dialog">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2>Device settings</h2>
+        <button class="icon-btn" value="cancel" type="submit" aria-label="Close settings" title="Close settings">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <label class="field-label" for="mobileName">Name shown to other devices</label>
+      <input id="mobileName" class="input" maxlength="80" autocomplete="off">
+      <button id="saveMobileName" value="cancel" class="btn btn--primary btn--wide" type="submit">Save name</button>
+      <button id="changeServer" class="btn btn--secondary btn--wide" type="button" hidden>Change PC address</button>
+    </form>
+  </dialog>
+
+  <dialog id="previewDialog" class="dialog preview-dialog">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2 id="previewName">Preview</h2>
+        <button class="icon-btn" value="cancel" type="submit" aria-label="Close preview" title="Close preview">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div id="previewBody" class="preview-body"></div>
+    </form>
+  </dialog>
+
+  <div id="saveBanner" class="save-banner" role="status" hidden>
+    <span id="saveBannerText">Download did not start.</span>
+    <button id="saveBannerButton" class="btn btn--primary" type="button">Tap to save</button>
+  </div>
+  <div id="mobileToast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/vendor/socket.io.min.js"></script>
+  <script src="/common.js?v=6"></script>
+  <script src="/transfer-ui.js?v=7"></script>
+  <script src="/mobile.js?v=7"></script>
+</body>
+</html>

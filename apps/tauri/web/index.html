@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121310" media="(prefers-color-scheme: dark)">
+  <title>LocalShare</title>
+  <link rel="stylesheet" href="/tokens.css?v=4">
+  <style>
+    body { min-height: 100svh; display: grid; place-items: center; background: var(--paper); }
+    .splash { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--ink); }
+    .splash svg { width: 64px; height: 38px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; }
+    .splash .brand-mark__to { fill: var(--accent); stroke: var(--accent); }
+    .splash strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; }
+    .splash span { color: var(--ink-2); font-size: var(--t-sm); }
+  </style>
+</head>
+<body>
+  <div class="splash">
+    <svg viewBox="0 0 40 24" aria-hidden="true">
+      <circle cx="6" cy="12" r="3.5"/>
+      <path d="M9.5 12h21"/>
+      <circle class="brand-mark__to" cx="34" cy="12" r="3.5"/>
+    </svg>
+    <strong>LocalShare</strong>
+    <span>Opening…</span>
+  </div>
+  <script>
+    (() => {
+      const origin = (localStorage.getItem('localshare-server-origin-v1') || '').trim();
+      location.replace(origin ? 'mobile.html' : 'connect.html');
+    })();
+  </script>
+</body>
+</html>
